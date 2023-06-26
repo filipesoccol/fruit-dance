@@ -1,0 +1,53 @@
+@import './colors.scss';
+@import './utilities.scss';
+
+$font-family: 'Ropa Sans', sans-serif;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  background: $dark2;
+  background-image: url('../../public/noise.svg');
+  background-size: 10rem;
+  font-family: $font-family;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: $dark2;
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h3 {
+  color: $light3;
+  margin: 0.5rem 0;
+}
+
+li,
+h4 {
+  line-height: 1.5rem;
+}
+
+@media (max-width: 762px) {
+  .d-sm-none {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    color: $dark1;
+    background: $light1;
+  }
+}
