@@ -2,7 +2,7 @@ import Head from 'next/head'
 import Image from 'next/image'
 import styles from '@/styles/Home.module.scss'
 
-import { FruitGrid, GetFruitByIndex, GetFruitName } from '@/classes/fruits'
+import { FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
 import { useEffect, useRef, useState } from 'react';
 
 interface Props {
@@ -44,7 +44,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={imagePath} />
       </Head>
-      <main className={styles.main} ref={ref} tabIndex={-1} onKeyDown={handleKeyReleased}>
+      <main className={styles.main} ref={ref} tabIndex={-1} onKeyUp={handleKeyReleased}>
         <div className={styles.board}>
           {fruits.toArray().map((f, idx) => {
             return <div key={GetFruitName(f) + idx} className={styles[GetFruitName(f)]}>{GetFruitByIndex(f)}</div>
@@ -60,27 +60,21 @@ export async function getServerSideProps() {
   // Fetch data from external API
 
   const size = 200
-  const squareSize = size / 8;
+  const gridCols = 6
+  const squareSize = size / gridCols;
   let svgString = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200">`;
-
-  const colors = [
-    '#0C0A14',
-    '#221F22',
-    '#4B4538',
-    '#FFFFD1',
-    '#FFBB01',
-  ];
 
   const fruits = new FruitGrid()
 
-  for (let i = 0; i < 8; i++) {
-    for (let j = 0; j < 8; j++) {
+  console.log(GetFruitRGBColor(fruits.grid[0]))
+  for (let i = 0; i < gridCols; i++) {
+    for (let j = 0; j < gridCols; j++) {
       const rect = `<rect
         x="${j * squareSize}" 
         y="${i * squareSize}"
         width="${squareSize}"
         height="${squareSize}"
-        fill="${colors[parseInt((Math.random() * 5).toString())]}"
+        fill="${GetFruitRGBColor(fruits.grid[i * gridCols + j])}"
         /> `;
       svgString += rect;
     }
@@ -88,7 +82,6 @@ export async function getServerSideProps() {
 
   svgString += "</svg>"
   const base64String = Buffer.from(svgString).toString('base64');
-  console.log(fruits.toArray())
   // Pass data to the page via props
   return { props: { imagePath: `data:image/svg+xml;base64,${base64String}`, fruitsArray: fruits.toArray() } }
 }
