@@ -85,13 +85,13 @@ export class FruitGrid {
 
         switch (direction) {
             case 0: // Up
-                for (let i = this.gridSize - 1; i >= 0; i--) {
+                for (let i = 0; i < this.gridSize; i++) {
                     s.indexes.push(i * this.gridSize + position)
                     s.values.push(this.grid[i * this.gridSize + position])
                 }
                 break;
             case 1: // Down
-                for (let i = 0; i < this.gridSize; i++) {
+                for (let i = this.gridSize - 1; i >= 0; i--) {
                     s.indexes.push(i * this.gridSize + position)
                     s.values.push(this.grid[i * this.gridSize + position])
                 }
@@ -99,13 +99,13 @@ export class FruitGrid {
             case 2: // Left
                 for (let i = 0; i < this.gridSize; i++) {
                     s.indexes.push(i + this.gridSize * position)
-                    s.values.push(this.grid[i * this.gridSize + position])
+                    s.values.push(this.grid[i + this.gridSize * position])
                 }
                 break;
             case 3: // Right
                 for (let i = this.gridSize - 1; i >= 0; i--) {
                     s.indexes.push(i + this.gridSize * position)
-                    s.values.push(this.grid[i * this.gridSize + position])
+                    s.values.push(this.grid[i + this.gridSize * position])
                 }
                 break;
         }
@@ -114,7 +114,8 @@ export class FruitGrid {
     }
 
     public consumeSlice(s: Slice): Slice {
-        const c: Slice = {                      // c from consumed
+        // Consumed
+        const c: Slice = {
             indexes: [...s.indexes],
             values: [],
             grow: 0,
@@ -140,7 +141,7 @@ export class FruitGrid {
                 if (GetFruitColor(c.values[orig]) === GetFruitColor(c.values[orig + 1])) {
                     // Grab a random fruit from next color and set to origin
                     c.values[orig] = FruitsLevel[GetFruitColor(c.values[orig])]
-                        + Math.floor(Math.random() * FruitsQuant[GetFruitColor(c.values[orig]) + 1])
+                        + Math.floor(Math.random() * Math.min(15, (FruitsQuant[GetFruitColor(c.values[orig]) + 1])))
                     // Remove target slot 
                     c.values.splice(orig + 1, 1);
                     c.values.push(16)
@@ -162,6 +163,7 @@ export class FruitGrid {
 
 
     public growSlice(s: Slice): Slice {
+        // Grown
         const g = {                      // c from consumed
             indexes: [...s.indexes],
             values: [...s.values],
@@ -170,7 +172,7 @@ export class FruitGrid {
         }
 
         while (g.grow > 0) {
-            g.values[this.gridSize - g.grow] = Math.random() * (6 + g.mult);
+            g.values[this.gridSize - g.grow] = Math.floor(Math.random() * (6 + g.mult));
             g.grow--;
         }
 
@@ -192,28 +194,6 @@ export class FruitGrid {
                 this.grid[s.indexes[i]] = s.values[i]
             }
         }
-        // for (let row = 0; row < 6; row++) {
-        //     reset();
-        //     while (origin < 5) {
-        //         target = origin + 1;
-        //         if (this.grid[(row * 6) + origin] < 15) {
-        //             while (GetFruitColor(this.grid[(row * 6) + target]) == GetFruitColor(this.grid[(row * 6) + origin])) {
-        //                 combo++;
-        //                 if (combo > 1) grow++;
-        //                 for (let i = target; i < 6; i++) {
-        //                     if (i == 5) this.grid[row * 6 + i] = 15
-        //                     else this.grid[row * 6 + i] = this.grid[row * 6 + i + 1]
-        //                 }
-        //                 target++;
-        //             }
-        //             while (grow > 0) {
-        //                 this.grid[row * 6 + (6 - grow)] = Math.floor(Math.random() * 6);
-        //                 grow--;
-        //             }
-        //         }
-        //         origin++;
-        //     }
-        // }
         return this.grid
     }
 

@@ -50,7 +50,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
       <main className={styles.main} ref={ref} tabIndex={-1} onKeyUp={handleKeyReleased}>
         <div className={styles.board}>
           {fruits.toArray().map((f, idx) => {
-            return <div key={GetFruitName(f) + idx} className={styles[GetFruitName(f)]}>{GetFruitByIndex(f)}</div>
+            return <div key={idx} className={styles[GetFruitName(f)]}>{GetFruitByIndex(f)}</div>
           })}
         </div>
       </main >
