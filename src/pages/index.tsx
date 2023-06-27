@@ -21,18 +21,21 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   }, []);
 
   const handleKeyReleased = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowUp') {
+      const updatedGrid = fruits.endTurn(0)
+      setFruits(new FruitGrid(updatedGrid))
+    }
+    if (event.key === 'ArrowDown') {
+      const updatedGrid = fruits.endTurn(1)
+      setFruits(new FruitGrid(updatedGrid))
+    }
     if (event.key === 'ArrowLeft') {
-      const updatedGrid = fruits.consumeLeft()
+      const updatedGrid = fruits.endTurn(2)
       setFruits(new FruitGrid(updatedGrid))
     }
     if (event.key === 'ArrowRight') {
-      console.log('Enter key pressed!');
-    }
-    if (event.key === 'ArrowUp') {
-      console.log('Enter key pressed!');
-    }
-    if (event.key === 'ArrowDown') {
-      console.log('Enter key pressed!');
+      const updatedGrid = fruits.endTurn(3)
+      setFruits(new FruitGrid(updatedGrid))
     }
   };
 
