@@ -1,20 +1,21 @@
 export enum Fruits {
-    pear = '🍐',
-    melon = '🍈',
-    greenapple = '🍏',
-    kiwi = '🥝',
-    avocado = '🥑',
-    cherry = '🍒',
-    strawberry = '🍓',
-    apple = '🍎',
-    watermelon = '🍉',
-    pineapple = '🍍',
-    banana = '🍌',
-    lime = '🍋',
-    peach = '🍑',
-    orange = '🍊',
-    mango = '🥭',
-    empty = ''
+    pear = '🍐',        // 0
+    melon = '🍈',       // 1
+    greenapple = '🍏',  // 2
+    kiwi = '🥝',        // 3
+    avocado = '🥑',     // 4
+    cherry = '🍒',      // 5
+    strawberry = '🍓',  // 6
+    apple = '🍎',       // 7
+    watermelon = '🍉',  // 8
+    pineapple = '🍍',   // 9
+    banana = '🍌',      // 10
+    lime = '🍋',        // 11
+    peach = '🍑',       // 12
+    orange = '🍊',      // 13
+    mango = '🥭',       // 14
+    locked = '🥥',      // 15
+    empty = '',         // 16
 }
 
 export enum FruitRGBColors {
@@ -26,10 +27,10 @@ export enum FruitRGBColors {
     empty = '#00000000'
 }
 
-export const FruitsLevel: number[] = [5, 9, 12, 14, 15]
-export const FruitsQuant: number[] = [5, 4, 3, 2, 1]
-export const FruitColors: number[] = [0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5];
-export const FruitPoints: number[] = [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 0];
+export const FruitsNextLevel: number[] = [5, 9, 12, 14, 15, 0, 0]
+export const FruitsQuant: number[] = [5, 4, 3, 2, 1, 0, 0]
+export const FruitColors: number[] = [0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5];
+export const FruitPoints: number[] = [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 0, 100];
 
 export const GetFruitByIndex = (index: number) => {
     return Object.values(Fruits)[index]
@@ -47,25 +48,62 @@ export const GetFruitRGBColor = (index: number) => {
     return Object.values(FruitRGBColors)[GetFruitColor(index)]
 }
 
+export class Node {
+    public id: number
+    public value: number
+
+    constructor(i: number, v: number) {
+        this.id = i;
+        this.value = v;
+    }
+
+    getName() {
+        return Object.values(Fruits)[this.value]
+    }
+
+    getColor() {
+        return GetFruitColor(this.value)
+    }
+
+    getRGBColor() {
+        return GetFruitRGBColor(this.value)
+    }
+
+    getFruitNameColor() {
+        return GetFruitColor(this.value)
+    }
+}
+
 interface Slice {
     indexes: number[]
-    values: number[]
+    values: Node[]
     grow: number
     mult: number
 }
 
 export class FruitGrid {
 
+    private nextId: number = 0
     private gridSize: number = 6;
-    public grid: number[]
+    public grid: Node[];
+    public willRegrow: boolean = false;
 
-    constructor(init: number[] = []) {
+    constructor(init: number[][] = []) {
         if (init.length < 1) {
-            this.grid = new Array(36).fill(0).map(() => {
-                return Math.floor(Math.random() * 8);
-            })
+            this.grid = new Array(this.gridSize * this.gridSize)
+                .fill(0)
+                .map((v, idx) => {
+                    return new Node(idx, Math.floor(Math.random() * 8))
+                })
+            this.nextId = 36
         } else {
-            this.grid = init
+            this.grid = init.map(v => {
+                return new Node(v[0], v[1])
+            })
+            this.nextId = this.grid.reduce((a, b) => {
+                if (b.id >= a) return b.id + 1;
+                return a
+            }, 0)
         }
     }
 
@@ -115,19 +153,15 @@ export class FruitGrid {
 
     public consumeSlice(s: Slice): Slice {
         // Consumed
-        const c: Slice = {
+        const c: Slice = {              // C for consumed
             indexes: [...s.indexes],
             values: [],
             grow: 0,
             mult: 0,
         }
 
-        // Squeeze phase - Remove empty spaces between fruits
-        c.values = s.values.filter(e => e != 16);
-        // Fill with empty spaces the line
-        while (c.values.length < 6) {
-            c.values.push(16);
-        }
+        // Sort empty spaces to start
+        c.values = s.values.sort((a, b) => Math.max(a.value, 15) - Math.max(b.value, 15))
 
         // orig = Origin
         // targ = Target
@@ -136,35 +170,43 @@ export class FruitGrid {
         let orig = 0;
         let grow = 0;
         do {
-            if (c.values[orig] < 16) {
-                if (c.values[orig] == c.values[orig + 1]) c.mult++
-                if (GetFruitColor(c.values[orig]) === GetFruitColor(c.values[orig + 1])) {
-                    // Grab a random fruit from next color and set to origin
-                    c.values[orig] = FruitsLevel[GetFruitColor(c.values[orig])]
-                        + Math.floor(Math.random() * Math.min(15, (FruitsQuant[GetFruitColor(c.values[orig]) + 1])))
+            if (c.values[orig].value < 15) {
+                if (c.values[orig].value === c.values[orig + 1].value) c.mult++
+                if (c.values[orig].getColor() === c.values[orig + 1].getColor()) {
+                    if (c.values[orig].value === 14) {
+                        this.willRegrow = true
+                        c.values[orig].value = 15
+                        c.values[orig + 1].value = 16
+                    } else {
+                        // Grab a random fruit from next color and set to origin
+                        c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
+                            + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 2))
+                    }
                     // Remove target slot 
                     c.values.splice(orig + 1, 1);
-                    c.values.push(16)
-                    grow++
-                }
-                else {
+                    // Fill remaining slots with empty spaces
+                    c.values.push(new Node(this.nextId, 16));
+                    this.nextId++;
+                    grow++;
+                    orig++;
+                } else {
                     orig++;
                     c.grow += grow;
                     grow = 0;
                 }
             } else {
-                orig++
+                orig++;
             }
         } while (orig < this.gridSize - 1)
 
-        c.grow = Math.max(0, c.grow - 1)
+        const emptySlots = c.values.reduce((a, b) => a + (b.value == 16 ? 1 : 0), 0);
+        c.grow = Math.min(emptySlots, Math.max(0, c.grow - 1))
         return c;
     }
 
-
     public growSlice(s: Slice): Slice {
         // Grown
-        const g = {                      // c from consumed
+        const g = {                      // g for Growth
             indexes: [...s.indexes],
             values: [...s.values],
             grow: s.grow,
@@ -172,8 +214,10 @@ export class FruitGrid {
         }
 
         while (g.grow > 0) {
-            g.values[this.gridSize - g.grow] = Math.floor(Math.random() * (6 + g.mult));
+            g.values[this.gridSize - g.grow].id = this.nextId
+            g.values[this.gridSize - g.grow].value = Math.floor(Math.random() * (6 + g.mult));
             g.grow--;
+            this.nextId++;
         }
 
         return g;
@@ -184,7 +228,7 @@ export class FruitGrid {
     // 1 - Down
     // 2 - Left
     // 3 - Right
-    public endTurn(direction: number): number[] {
+    public endTurn(direction: number): number[][] {
 
         for (let row = 0; row < this.gridSize; row++) {
             let s = this.copyLine(direction, row);
@@ -194,10 +238,22 @@ export class FruitGrid {
                 this.grid[s.indexes[i]] = s.values[i]
             }
         }
-        return this.grid
+        if (this.willRegrow) {
+            for (let row = 0; row < this.gridSize; row++) {
+                let s = this.copyLine(direction, row);
+                s.grow = s.values.reduce((a, c) => a + (c.value == 16 ? 1 : 0), 0);
+                s = this.growSlice(s);
+                for (let i = 0; i < this.gridSize; i++) {
+                    this.grid[s.indexes[i]] = s.values[i];
+                }
+            }
+        }
+        return this.toArray()
     }
 
-    public toArray(): number[] {
-        return this.grid;
+    public toArray(): number[][] {
+        return this.grid.map(n => {
+            return [n.id, n.value]
+        })
     }
 }
