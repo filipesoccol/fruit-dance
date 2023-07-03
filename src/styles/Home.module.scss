@@ -49,7 +49,48 @@
   background-color: hsla(87, 100%, 38%, 0.9) !important;
 }
 
+.holder {
+  position: relative;
+}
+
+.animationHolder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 0.2rem;
+  background: transparent;
+  color: $light1;
+  margin-bottom: 2rem;
+  padding: 1rem;
+
+  & div {
+    aspect-ratio: 1;
+    text-align: center;
+    font-size: 2.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    transition: all 0.2s linear;
+  }
+
+  & .blink {
+    background-color: #ffffff;
+  }
+
+  & .grow {
+    background-color: #00ff00;
+  }
+
+  & .empty {
+    background-color: transparent;
+  }
+}
+
 .board {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   box-shadow: -5px 5px 20px $dark1;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
@@ -70,7 +111,6 @@
     height: 3.5rem;
   }
 }
-
 
 @media (max-width: 762px) {
   .body {

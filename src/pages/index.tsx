@@ -1,9 +1,10 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '@/styles/Home.module.scss'
+import { Howl, Howler } from 'howler';
 
-import { FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
-import { useEffect, useRef, useState } from 'react';
+import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSwipeable } from 'react-swipeable';
 
 interface Props {
@@ -13,31 +14,63 @@ interface Props {
 
 export default function Home({ imagePath, fruitsArray }: Props) {
 
-  const [fruits, setFruits] = useState<FruitGrid>()
+  var pop = new Howl({
+    src: ['/pop.wav']
+  });
+  var whoosh = new Howl({
+    src: ['/whoosh.wav']
+  });
+
+  const [fruits] = useState<FruitGrid>(new FruitGrid(fruitsArray))
+  const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
+  const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
   const board = useRef(null);
 
   useEffect(() => {
-    setFruits(new FruitGrid(fruitsArray))
+    setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
   }, []);
+
+  useEffect(() => {
+    let timer = setTimeout(() => {
+      if (fruitsAnimation.length > 0) {
+        const removed = fruitsAnimation.pop()
+        const updatedData = fruitsAnimation.slice(0, -1); // Remove the last entry
+        setFruitsAnimation(updatedData);
+        switch (removed?.name) {
+          case 'blink':
+            pop.rate(0.2 + Math.random() * 0.2)
+            pop.play()
+            break;
+          case 'grow':
+            whoosh.rate(0.8 + Math.random() * 0.2)
+            whoosh.play()
+            break
+        }
+      }
+    }, 50)
+    return () => {
+      clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
+    };
+  }, [fruitsAnimation]);
 
   const handlers = useSwipeable({
     onSwipedUp: () => {
       const updatedGrid = fruits.endTurn(0)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
     },
     onSwipedDown: () => {
       const updatedGrid = fruits.endTurn(1)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
     },
     onSwipedLeft: () => {
       const updatedGrid = fruits.endTurn(2)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
     },
     onSwipedRight: () => {
       const updatedGrid = fruits.endTurn(3)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
     },
     preventScrollOnSwipe: true
   });
@@ -46,21 +79,36 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     if (!fruits) return
     if (event.key === 'ArrowUp') {
       const updatedGrid = fruits.endTurn(0)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
+      setFruitsAnimation(updatedGrid.animations)
     }
     if (event.key === 'ArrowDown') {
       const updatedGrid = fruits.endTurn(1)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
+      setFruitsAnimation(updatedGrid.animations)
     }
     if (event.key === 'ArrowLeft') {
       const updatedGrid = fruits.endTurn(2)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
+      setFruitsAnimation(updatedGrid.animations)
     }
     if (event.key === 'ArrowRight') {
       const updatedGrid = fruits.endTurn(3)
-      setFruits(new FruitGrid(updatedGrid))
+      setFruitsGrid(updatedGrid.grid)
+      setFruitsAnimation(updatedGrid.animations)
     }
   };
+
+  const renderAnimations = () => {
+    const animations = new Array(36)
+      .fill({ name: 'empty' })
+    fruitsAnimation.forEach((a) => {
+      animations[a.position] = a.name
+    });
+    return animations.map((a, idx) => {
+      return <div key={idx} className={styles[a]}></div>
+    })
+  }
 
   return (
     <>
@@ -71,10 +119,15 @@ export default function Home({ imagePath, fruitsArray }: Props) {
         <link rel="icon" href={imagePath} />
       </Head>
       <main className={styles.main} ref={board} tabIndex={-1} onKeyUp={handleKeyReleased}>
-        <div className={styles.board} {...handlers}>
-          {fruits && fruits.grid.map((f) => {
-            return <div key={f.id} className={styles[GetFruitName(f.value)]}>{GetFruitByIndex(f.value)}</div>
-          })}
+        <div className={styles.holder}>
+          <div className={styles.board} {...handlers}>
+            {fruitsGrid && fruitsGrid.map((f) => {
+              return <div key={f[0]} className={styles[GetFruitName(f[1])]}>{GetFruitByIndex(f[1])}</div>
+            })}
+          </div>
+          <div className={styles.animationHolder}>
+            {renderAnimations()}
+          </div>
         </div>
       </main >
     </>

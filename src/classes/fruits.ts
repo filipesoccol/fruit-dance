@@ -81,12 +81,23 @@ interface Slice {
     mult: number
 }
 
+export interface AnimationStructure {
+    name: string,
+    position: number
+}
+
+export interface EndTurnReturn {
+    grid: number[][],
+    animations: AnimationStructure[]
+}
+
 export class FruitGrid {
 
     private nextId: number = 0
     private gridSize: number = 6;
     public grid: Node[];
     public willRegrow: boolean = false;
+    public animations: AnimationStructure[] = [];
 
     constructor(init: number[][] = []) {
         if (init.length < 1) {
@@ -181,6 +192,7 @@ export class FruitGrid {
                         // Grab a random fruit from next color and set to origin
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
                             + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 2))
+                        this.animations.push({ name: 'blink', position: c.indexes[orig] })
                     }
                     // Remove target slot 
                     c.values.splice(orig + 1, 1);
@@ -218,6 +230,7 @@ export class FruitGrid {
             g.values[this.gridSize - g.grow].value = Math.floor(Math.random() * (6 + g.mult));
             g.grow--;
             this.nextId++;
+            this.animations.push({ name: 'grow', position: g.indexes[this.gridSize - g.grow] })
         }
 
         return g;
@@ -228,8 +241,7 @@ export class FruitGrid {
     // 1 - Down
     // 2 - Left
     // 3 - Right
-    public endTurn(direction: number): number[][] {
-
+    public endTurn(direction: number): EndTurnReturn {
         for (let row = 0; row < this.gridSize; row++) {
             let s = this.copyLine(direction, row);
             s = this.consumeSlice(s);
@@ -248,7 +260,11 @@ export class FruitGrid {
                 }
             }
         }
-        return this.toArray()
+        this.willRegrow = false
+        return {
+            grid: this.toArray(),
+            animations: this.animations.splice(0)
+        }
     }
 
     public toArray(): number[][] {
