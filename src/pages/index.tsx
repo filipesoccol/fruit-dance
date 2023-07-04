@@ -25,6 +25,8 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
   const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
+  const [totalPoints, setTotalPoints] = useState<number>(0);
+
   const board = useRef(null);
 
   useEffect(() => {
@@ -55,22 +57,37 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     };
   }, [fruitsAnimation]);
 
+  useEffect(() => {
+    let timer = setTimeout(() => {
+      setTotalPoints((prev) => {
+        return Math.ceil(prev + ((fruits.points - prev) * 0.5))
+      })
+      console.log('update')
+    }, 50)
+    return () => {
+      clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
+    };
+  }, [totalPoints]);
+
+  const executeTurn = (direction: number) => {
+    const updatedGrid = fruits.endTurn(direction)
+    setFruitsGrid(updatedGrid.grid)
+    setFruitsAnimation(updatedGrid.animations)
+    setTotalPoints((prev) => prev + 1)
+  }
+
   const handlers = useSwipeable({
     onSwipedUp: () => {
-      const updatedGrid = fruits.endTurn(0)
-      setFruitsGrid(updatedGrid.grid)
+      executeTurn(0)
     },
     onSwipedDown: () => {
-      const updatedGrid = fruits.endTurn(1)
-      setFruitsGrid(updatedGrid.grid)
+      executeTurn(1)
     },
     onSwipedLeft: () => {
-      const updatedGrid = fruits.endTurn(2)
-      setFruitsGrid(updatedGrid.grid)
+      executeTurn(2)
     },
     onSwipedRight: () => {
-      const updatedGrid = fruits.endTurn(3)
-      setFruitsGrid(updatedGrid.grid)
+      executeTurn(3)
     },
     preventScrollOnSwipe: true
   });
@@ -78,24 +95,16 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   const handleKeyReleased = (event: KeyboardEvent) => {
     if (!fruits) return
     if (event.key === 'ArrowUp') {
-      const updatedGrid = fruits.endTurn(0)
-      setFruitsGrid(updatedGrid.grid)
-      setFruitsAnimation(updatedGrid.animations)
+      executeTurn(0)
     }
     if (event.key === 'ArrowDown') {
-      const updatedGrid = fruits.endTurn(1)
-      setFruitsGrid(updatedGrid.grid)
-      setFruitsAnimation(updatedGrid.animations)
+      executeTurn(1)
     }
     if (event.key === 'ArrowLeft') {
-      const updatedGrid = fruits.endTurn(2)
-      setFruitsGrid(updatedGrid.grid)
-      setFruitsAnimation(updatedGrid.animations)
+      executeTurn(2)
     }
     if (event.key === 'ArrowRight') {
-      const updatedGrid = fruits.endTurn(3)
-      setFruitsGrid(updatedGrid.grid)
-      setFruitsAnimation(updatedGrid.animations)
+      executeTurn(3)
     }
   };
 
@@ -129,6 +138,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
             {renderAnimations()}
           </div>
         </div>
+        <div className={styles.points}>Points: {totalPoints}</div>
       </main >
     </>
   )

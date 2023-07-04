@@ -44,6 +44,10 @@ export const GetFruitColor = (index: number) => {
     return FruitColors[index]
 }
 
+export const GetFruitPoints = (index: number) => {
+    return FruitPoints[index]
+}
+
 export const GetFruitRGBColor = (index: number) => {
     return Object.values(FruitRGBColors)[GetFruitColor(index)]
 }
@@ -93,11 +97,14 @@ export interface EndTurnReturn {
 
 export class FruitGrid {
 
+
     private nextId: number = 0
     private gridSize: number = 6;
     public grid: Node[];
     public willRegrow: boolean = false;
     public animations: AnimationStructure[] = [];
+
+    public points: number = 0;
 
     constructor(init: number[][] = []) {
         if (init.length < 1) {
@@ -190,6 +197,7 @@ export class FruitGrid {
                         c.values[orig + 1].value = 16
                     } else {
                         // Grab a random fruit from next color and set to origin
+                        this.points += GetFruitPoints(c.values[orig].value) + GetFruitPoints(c.values[orig + 1].value)
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
                             + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 2))
                         this.animations.push({ name: 'blink', position: c.indexes[orig] })
@@ -230,7 +238,7 @@ export class FruitGrid {
             g.values[this.gridSize - g.grow].value = Math.floor(Math.random() * (6 + g.mult));
             g.grow--;
             this.nextId++;
-            this.animations.push({ name: 'grow', position: g.indexes[this.gridSize - g.grow] })
+            this.animations.unshift({ name: 'grow', position: g.indexes[this.gridSize - g.grow] })
         }
 
         return g;
