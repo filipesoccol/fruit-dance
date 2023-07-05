@@ -22,7 +22,7 @@ body {
 }
 
 body {
-  color: $dark2;
+  color: $light1;
   min-height: 100dvh;
 }
 
@@ -39,6 +39,11 @@ h3 {
 li,
 h4 {
   line-height: 1.5rem;
+}
+
+p,
+h2 {
+  margin-bottom: 1rem;
 }
 
 @media (max-width: 762px) {

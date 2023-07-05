@@ -19,7 +19,6 @@
 
 .points {
   font-size: 2em;
-  color: $light2;
 }
 
 .mango {
@@ -117,6 +116,10 @@
     width: 3.5rem;
     height: 3.5rem;
   }
+}
+
+.instructions {
+  padding: 2rem;
 }
 
 @media (max-width: 762px) {
