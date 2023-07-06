@@ -15,10 +15,17 @@
   -ms-user-select: none;
   user-select: none;
   outline: 0;
+  width: $max-width;
 }
 
 .points {
-  font-size: 2em;
+  font-size: 1.7em;
+  font-weight: 800;
+}
+
+.lifes {
+  text-align: right;
+  font-size: 1.5em;
 }
 
 .mango {
@@ -57,6 +64,7 @@
   position: relative;
   width: 384px;
   height: 384px;
+  margin-bottom: 1rem;
 }
 
 .animationHolder {
@@ -119,7 +127,14 @@
 }
 
 .instructions {
-  padding: 2rem;
+  padding: 1rem;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 0rem 1rem;
 }
 
 @media (max-width: 762px) {

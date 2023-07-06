@@ -97,13 +97,15 @@ export interface EndTurnReturn {
 
 export class FruitGrid {
 
-
     private nextId: number = 0
     private gridSize: number = 6;
     public grid: Node[];
-    public willRegrow: boolean = false;
     public animations: AnimationStructure[] = [];
 
+    public regrow: boolean = false;
+    public damage: boolean = false;
+
+    public lives: number = 5;
     public points: number = 0;
 
     constructor(init: number[][] = []) {
@@ -175,7 +177,7 @@ export class FruitGrid {
             indexes: [...s.indexes],
             values: [],
             grow: 0,
-            mult: 0,
+            mult: 0
         }
 
         // Sort empty spaces to start
@@ -192,7 +194,7 @@ export class FruitGrid {
                 if (c.values[orig].value === c.values[orig + 1].value) c.mult++
                 if (c.values[orig].getColor() === c.values[orig + 1].getColor()) {
                     if (c.values[orig].value === 14) {
-                        this.willRegrow = true
+                        this.regrow = true
                         c.values[orig].value = 15
                         c.values[orig + 1].value = 16
                     } else {
@@ -206,6 +208,7 @@ export class FruitGrid {
                     c.values.splice(orig + 1, 1);
                     // Fill remaining slots with empty spaces
                     c.values.push(new Node(this.nextId, 16));
+                    this.damage = false
                     this.nextId++;
                     grow++;
                     orig++;
@@ -250,6 +253,13 @@ export class FruitGrid {
     // 2 - Left
     // 3 - Right
     public endTurn(direction: number): EndTurnReturn {
+        if (this.lives == 0) {
+            return {
+                grid: this.toArray(),
+                animations: this.animations.splice(0)
+            }
+        }
+        this.damage = true;
         for (let row = 0; row < this.gridSize; row++) {
             let s = this.copyLine(direction, row);
             s = this.consumeSlice(s);
@@ -258,7 +268,7 @@ export class FruitGrid {
                 this.grid[s.indexes[i]] = s.values[i]
             }
         }
-        if (this.willRegrow) {
+        if (this.regrow) {
             for (let row = 0; row < this.gridSize; row++) {
                 let s = this.copyLine(direction, row);
                 s.grow = s.values.reduce((a, c) => a + (c.value == 16 ? 1 : 0), 0);
@@ -268,7 +278,8 @@ export class FruitGrid {
                 }
             }
         }
-        this.willRegrow = false
+        this.regrow = false
+        if (this.damage) this.lives = Math.max(0, this.lives - 1)
         return {
             grid: this.toArray(),
             animations: this.animations.splice(0)

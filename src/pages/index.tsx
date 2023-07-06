@@ -4,7 +4,7 @@ import styles from '@/styles/Home.module.scss'
 import { Howl, Howler } from 'howler';
 
 import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, KeyboardEvent } from 'react';
 import { useSwipeable } from 'react-swipeable';
 
 interface Props {
@@ -26,6 +26,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
   const [totalPoints, setTotalPoints] = useState<number>(0);
+  const [totalLives, setTotalLives] = useState<number>(6);
 
   const board = useRef(null);
 
@@ -73,7 +74,8 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     const updatedGrid = fruits.endTurn(direction)
     setFruitsGrid(updatedGrid.grid)
     setFruitsAnimation(updatedGrid.animations)
-    setTotalPoints((prev) => prev + 1)
+    setTotalPoints((prev) => Math.ceil(prev + ((fruits.points - prev) * 0.5)))
+    setTotalLives(fruits.lives)
   }
 
   const handlers = useSwipeable({
@@ -96,19 +98,26 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     if (!fruits) return
     if (event.key === 'ArrowUp') {
       executeTurn(0)
-      event.preventDefault();
     }
     if (event.key === 'ArrowDown') {
       executeTurn(1)
-      event.preventDefault();
     }
     if (event.key === 'ArrowLeft') {
       executeTurn(2)
-      event.preventDefault();
     }
     if (event.key === 'ArrowRight') {
       executeTurn(3)
-      event.preventDefault();
+    }
+  };
+
+  const handleKeyPressed = (event: KeyboardEvent) => {
+    if (!fruits) return
+    switch (event.key) {
+      case 'ArrowUp':
+      case 'ArrowDown':
+      case 'ArrowLeft':
+      case 'ArrowRight':
+        event.preventDefault();
     }
   };
 
@@ -123,6 +132,12 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     })
   }
 
+  const renderLives = () => {
+    return new Array(totalLives).fill('🥭').map((e, idx) => (
+      <span key={idx}>{e}</span>
+    ))
+  }
+
   return (
     <>
       <Head>
@@ -131,7 +146,12 @@ export default function Home({ imagePath, fruitsArray }: Props) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={imagePath} />
       </Head>
-      <main className={styles.main} ref={board} tabIndex={-1} onKeyDown={handleKeyReleased}>
+      <main className={styles.main}
+        ref={board}
+        tabIndex={-1}
+        onKeyDown={handleKeyPressed}
+        onKeyUp={handleKeyReleased}
+      >
         <div className={styles.holder}>
           <div className={styles.board} {...handlers}>
             {fruitsGrid && fruitsGrid.map((f) => {
@@ -142,8 +162,10 @@ export default function Home({ imagePath, fruitsArray }: Props) {
             {renderAnimations()}
           </div>
         </div>
-        <div className={styles.points}>Points: {totalPoints}</div>
-        <hr />
+        <div className={styles.hud}>
+          <div className={styles.points}>Points: {totalPoints}</div>
+          <div className={styles.lifes}>{renderLives()}</div>
+        </div>
         <div className={styles.instructions}>
           <h2>How to play:</h2>
           <p>Whether you're swiping on your mobile or arrow-smashing on your keyboard, it's time to mix and match those juicy fruits. Press them together and watch the magic happen as they transform into entirely new fruits! Remember, fruits of the same color or type can be combined.</p>
