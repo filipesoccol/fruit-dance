@@ -64,7 +64,7 @@
   position: relative;
   width: 384px;
   height: 384px;
-  margin-bottom: 1rem;
+  margin: 1rem;
 }
 
 .animationHolder {
@@ -106,7 +106,7 @@
   top: 0;
   left: 0;
   display: grid;
-  box-shadow: -5px 5px 20px $dark1;
+  box-shadow: -2px 2px 20px $dark3;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
   gap: 0.2rem;
   background: radial-gradient(at top, $dark3, $dark2);
@@ -144,10 +144,12 @@
 }
 
 @media (prefers-color-scheme: light) {
-  .cardOne {
-    background: radial-gradient(at top, $light2, $light1);
-    box-shadow: -5px 5px 20px rgba(0, 0, 0, 0.4);
-    color: $dark3;
+  .board {
+    background: radial-gradient(at top, $light1, $light2);
+
+    & div {
+      box-shadow: 0px 0px 4px $light3;
+    }
   }
 }
 

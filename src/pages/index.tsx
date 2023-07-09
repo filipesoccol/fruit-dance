@@ -33,6 +33,9 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   useEffect(() => {
     setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
+    fetch(new URL(`${window.location.origin}/api/login`)).then((res) => {
+      return res.json()
+    }).then(console.log)
   }, [fruits]);
 
   useEffect(() => {
@@ -63,7 +66,6 @@ export default function Home({ imagePath, fruitsArray }: Props) {
       setTotalPoints((prev) => {
         return Math.ceil(prev + ((fruits.points - prev) * 0.5))
       })
-      console.log('update')
     }, 50)
     return () => {
       clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
@@ -152,8 +154,8 @@ export default function Home({ imagePath, fruitsArray }: Props) {
         onKeyDown={handleKeyPressed}
         onKeyUp={handleKeyReleased}
       >
-        <div className={styles.holder}>
-          <div className={styles.board} {...handlers}>
+        <div className={styles.holder} {...handlers}>
+          <div className={styles.board}>
             {fruitsGrid && fruitsGrid.map((f) => {
               return <div key={f[0]} className={styles[GetFruitName(f[1])]}>{GetFruitByIndex(f[1])}</div>
             })}
