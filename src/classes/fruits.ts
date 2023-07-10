@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+
 export enum Fruits {
     pear = '🍐',        // 0
     melon = '🍈',       // 1
@@ -110,10 +112,18 @@ export class FruitGrid {
 
     constructor(init: number[][] = []) {
         if (init.length < 1) {
+            const currentDate = new Date();
+            const truncatedDate = currentDate.toLocaleDateString();
+            const map = crypto.createHash('sha256').update(truncatedDate).digest('hex');
             this.grid = new Array(this.gridSize * this.gridSize)
                 .fill(0)
                 .map((v, idx) => {
-                    return new Node(idx, Math.floor(Math.random() * 8))
+                    return new Node(
+                        idx,
+                        // Math.floor(Math.random() * 12)
+                        // Math.floor((1.0 / parseInt(map.charAt(idx), 16)) * 18)
+                        Math.floor(parseInt(map.charAt(idx), 16) * 0.8)
+                    )
                 })
             this.nextId = 36
         } else {
@@ -201,7 +211,7 @@ export class FruitGrid {
                         // Grab a random fruit from next color and set to origin
                         this.points += GetFruitPoints(c.values[orig].value) + GetFruitPoints(c.values[orig + 1].value)
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
-                            + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 2))
+                            + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 1))
                         this.animations.push({ name: 'blink', position: c.indexes[orig] })
                     }
                     // Remove target slot 

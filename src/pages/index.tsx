@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Image from 'next/image'
 import styles from '@/styles/Home.module.scss'
 import { Howl, Howler } from 'howler';
+import { Motion, spring } from 'react-motion';
 
 import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
 import { useEffect, useMemo, useRef, useState, KeyboardEvent } from 'react';
@@ -29,6 +30,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   const [totalLives, setTotalLives] = useState<number>(6);
 
   const board = useRef<HTMLInputElement>(null);
+  const points = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setFruitsGrid(fruits.toArray())
@@ -61,22 +63,11 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     };
   }, [fruitsAnimation]);
 
-  useEffect(() => {
-    let timer = setTimeout(() => {
-      setTotalPoints((prev) => {
-        return Math.ceil(prev + ((fruits.points - prev) * 0.5))
-      })
-    }, 50)
-    return () => {
-      clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
-    };
-  }, [totalPoints]);
-
   const executeTurn = (direction: number) => {
     const updatedGrid = fruits.endTurn(direction)
     setFruitsGrid(updatedGrid.grid)
     setFruitsAnimation(updatedGrid.animations)
-    setTotalPoints((prev) => Math.ceil(prev + ((fruits.points - prev) * 0.5)))
+    setTotalPoints(fruits.points)
     setTotalLives(fruits.lives)
   }
 
@@ -165,7 +156,9 @@ export default function Home({ imagePath, fruitsArray }: Props) {
           </div>
         </div>
         <div className={styles.hud}>
-          <div className={styles.points}>Points: {totalPoints}</div>
+          <Motion defaultStyle={{ points: 0 }} style={{ points: spring(totalPoints) }}>
+            {(value: any) => <div className={styles.points} ref="points">Points: {Math.ceil(value.points)}</div>}
+          </Motion>
           <div className={styles.lifes}>{renderLives()}</div>
         </div>
         <div className={styles.instructions}>
@@ -212,7 +205,6 @@ export async function getServerSideProps() {
       svgString += rect;
     }
   }
-
   svgString += "</svg>"
   const base64String = Buffer.from(svgString).toString('base64');
   // Pass data to the page via props
