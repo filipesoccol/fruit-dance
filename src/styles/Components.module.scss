@@ -1,0 +1,97 @@
+@import './colors.scss';
+@import './utilities.scss';
+
+.lifes {
+    display: flex;
+    text-align: right;
+    font-size: 1.5em;
+    transform-origin: 50%;
+}
+
+.lifesLost {
+    transition: all 0.2s cubic-bezier(.01, -0.9, 1, .49);
+    opacity: 0.1;
+    transform: scale(0.2);
+}
+
+.points {
+    font-size: 1.7em;
+    font-weight: 800;
+}
+
+.animationHolder {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    position: absolute;
+    top: 0;
+    left: 0;
+    gap: 0.2rem;
+    background: transparent;
+    color: $light1;
+    margin-bottom: 2rem;
+    padding: 1rem;
+
+    & div {
+        aspect-ratio: 1;
+        text-align: center;
+        font-size: 2.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        transition: all 0.2s linear;
+    }
+
+    & .blink {
+        background-color: #ffffff;
+    }
+
+    & .grow {
+        background-color: #00ff00;
+    }
+
+    & .empty {
+        background-color: transparent;
+    }
+}
+
+.particleHolder {
+    position: absolute;
+    top: 380px;
+    left: 0;
+    width: 380px;
+    height: 380px;
+    transform-origin: 0% 100%;
+    gap: 0.2rem;
+    background: transparent;
+    color: $light1;
+    margin-bottom: 2rem;
+    padding: 1rem;
+
+
+    & div {
+        position: absolute;
+        top: 0;
+        left: 0;
+        aspect-ratio: 1;
+        text-align: center;
+        font-size: 2.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        transition: none;
+        transform: translate(0px, 0px);
+        background: transparent;
+        color: red;
+    }
+
+    & .blink {
+        background-color: #ff0000;
+        transition: none;
+    }
+
+    & .grow {
+        transition: none;
+    }
+
+    & .empty {
+        background-color: #00000000;
+    }
+}

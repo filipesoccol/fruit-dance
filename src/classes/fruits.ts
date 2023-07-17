@@ -89,7 +89,8 @@ interface Slice {
 
 export interface AnimationStructure {
     name: string,
-    position: number
+    position: number,
+    value: string
 }
 
 export interface EndTurnReturn {
@@ -107,7 +108,7 @@ export class FruitGrid {
     public regrow: boolean = false;
     public damage: boolean = false;
 
-    public lives: number = 5;
+    public lives: number = 6;
     public points: number = 0;
 
     constructor(init: number[][] = []) {
@@ -212,7 +213,7 @@ export class FruitGrid {
                         this.points += GetFruitPoints(c.values[orig].value) + GetFruitPoints(c.values[orig + 1].value)
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
                             + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 1))
-                        this.animations.push({ name: 'blink', position: c.indexes[orig] })
+                        this.animations.push({ name: 'blink', position: c.indexes[orig], value: GetFruitByIndex(c.values[orig].value) })
                     }
                     // Remove target slot 
                     c.values.splice(orig + 1, 1);

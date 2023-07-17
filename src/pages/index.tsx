@@ -1,12 +1,14 @@
 import Head from 'next/head'
-import Image from 'next/image'
 import styles from '@/styles/Home.module.scss'
-import { Howl, Howler } from 'howler';
-import { Motion, spring } from 'react-motion';
 
-import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
+import { AnimationStructure, FruitGrid, FruitPoints, GetFruitByIndex, GetFruitName, GetFruitRGBColor } from '@/classes/fruits'
 import { useEffect, useMemo, useRef, useState, KeyboardEvent } from 'react';
 import { useSwipeable } from 'react-swipeable';
+
+import Points from '@/components/points'
+import Lifes from '@/components/lifes';
+import AnimationsBoard from '@/components/animationsBoard';
+import AnimationsParticle from '@/components/animationsParticles';
 
 interface Props {
   imagePath: string,
@@ -14,13 +16,6 @@ interface Props {
 }
 
 export default function Home({ imagePath, fruitsArray }: Props) {
-
-  var pop = new Howl({
-    src: ['/pop.wav']
-  });
-  var whoosh = new Howl({
-    src: ['/whoosh.wav']
-  });
 
   const [fruits] = useState<FruitGrid>(new FruitGrid(fruitsArray))
   const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
@@ -30,7 +25,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
   const [totalLives, setTotalLives] = useState<number>(6);
 
   const board = useRef<HTMLInputElement>(null);
-  const points = useRef<HTMLInputElement>(null);
+  const points = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setFruitsGrid(fruits.toArray())
@@ -39,29 +34,6 @@ export default function Home({ imagePath, fruitsArray }: Props) {
       return res.json()
     }).then(console.log)
   }, [fruits]);
-
-  useEffect(() => {
-    let timer = setTimeout(() => {
-      if (fruitsAnimation.length > 0) {
-        const removed = fruitsAnimation.pop()
-        const updatedData = fruitsAnimation.slice(0, -1); // Remove the last entry
-        setFruitsAnimation(updatedData);
-        switch (removed?.name) {
-          case 'blink':
-            pop.rate(0.2 + Math.random() * 0.2)
-            pop.play()
-            break;
-          case 'grow':
-            whoosh.rate(0.8 + Math.random() * 0.2)
-            whoosh.play()
-            break
-        }
-      }
-    }, 50)
-    return () => {
-      clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
-    };
-  }, [fruitsAnimation]);
 
   const executeTurn = (direction: number) => {
     const updatedGrid = fruits.endTurn(direction)
@@ -114,23 +86,6 @@ export default function Home({ imagePath, fruitsArray }: Props) {
     }
   };
 
-  const renderAnimations = () => {
-    const animations = new Array(36)
-      .fill({ name: 'empty' })
-    fruitsAnimation.forEach((a) => {
-      animations[a.position] = a.name
-    });
-    return animations.map((a, idx) => {
-      return <div key={idx} className={styles[a]}></div>
-    })
-  }
-
-  const renderLives = () => {
-    return new Array(totalLives).fill('🥭').map((e, idx) => (
-      <span key={idx}>{e}</span>
-    ))
-  }
-
   return (
     <>
       <Head>
@@ -151,15 +106,12 @@ export default function Home({ imagePath, fruitsArray }: Props) {
               return <div key={f[0]} className={styles[GetFruitName(f[1])]}>{GetFruitByIndex(f[1])}</div>
             })}
           </div>
-          <div className={styles.animationHolder}>
-            {renderAnimations()}
-          </div>
+          <AnimationsBoard lastAnimation={fruitsAnimation} />
+          <AnimationsParticle targetElement={points} lastAnimation={fruitsAnimation} />
         </div>
         <div className={styles.hud}>
-          <Motion defaultStyle={{ points: 0 }} style={{ points: spring(totalPoints) }}>
-            {(value: any) => <div className={styles.points} ref="points">Points: {Math.ceil(value.points)}</div>}
-          </Motion>
-          <div className={styles.lifes}>{renderLives()}</div>
+          <div ref={points}><Points totalPoints={totalPoints} /></div>
+          <Lifes totalLifes={totalLives} />
         </div>
         <div className={styles.instructions}>
           <h2>How to play:</h2>

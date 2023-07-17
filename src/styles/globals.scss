@@ -58,3 +58,30 @@ h2 {
     background: $light1;
   }
 }
+
+@keyframes rotate-background {
+  from {
+    background-position: 0px 0px;
+    background-size: 100px;
+  }
+
+  to {
+    background-position: -200px 0px;
+    background-size: 100px;
+  }
+
+}
+
+@keyframes hue-animation {
+  0% {
+    filter: hue-rotate(-45deg);
+  }
+
+  50% {
+    filter: hue-rotate(45deg);
+  }
+
+  100% {
+    filter: hue-rotate(-45deg);
+  }
+}
