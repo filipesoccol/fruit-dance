@@ -21,7 +21,15 @@
 .mango {
   animation: hue-animation 3s linear;
   animation-iteration-count: infinite;
-  background-color: hsla(39, 100%, 50%, 0.9) !important;
+  background-size: 600% 100% !important;
+  background: linear-gradient(-45deg,
+      $green 0% 25%,
+      $orange 25% 26%,
+      $red 26% 50%,
+      $red 50% 51%,
+      $yellow 51% 75%,
+      $yellow 75% 76%,
+      $green 76% 100%);
 }
 
 .orange,
@@ -106,5 +114,15 @@
     & div {
       box-shadow: 0px 0px 4px $light3;
     }
+  }
+}
+
+@keyframes hue-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
   }
 }

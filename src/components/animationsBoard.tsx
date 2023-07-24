@@ -2,6 +2,8 @@ import styles from '@/styles/Components.module.scss'
 import { useEffect, useState } from 'react';
 import { Howl } from 'howler';
 import { AnimationStructure } from '@/classes/fruits';
+import Image from 'next/image';
+import Circle from '@/assets/circle.svg'
 
 interface Props {
     lastAnimation: AnimationStructure[]
@@ -39,20 +41,24 @@ export default function AnimationsBoard({ lastAnimation }: Props) {
                         break
                 }
             }
-        }, 50)
+        }, 60)
         return () => {
             clearTimeout(timer); // Clear the timeout if the component unmounts or the effect is re-triggered
         };
     }, [fruitsAnimation]);
 
     const renderAnimations = () => {
-        const animations = new Array(36)
-            .fill({ name: 'empty' })
+        const animations = new Array<AnimationStructure>(36)
+            .fill({ name: 'empty', position: 0, value: '' })
         fruitsAnimation.forEach((a) => {
-            animations[a.position] = a.name
+            animations[a.position] = a
         });
         return animations.map((a, idx) => {
-            return <div key={idx} className={styles[a]}></div>
+            return <div key={idx} className={styles[a.name]}>
+                <svg width="56px" height="56px">
+                    <circle className={styles[a.name]} cy="1.75rem" cx="1.75rem" r="26" stroke="transparent" fill="none" />
+                </svg>
+            </div>
         })
     }
 

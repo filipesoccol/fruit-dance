@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import seedrandom from 'seedrandom'
 
 export enum Fruits {
     pear = '🍐',        // 0
@@ -100,6 +100,9 @@ export interface EndTurnReturn {
 
 export class FruitGrid {
 
+    private rng;
+    public seed;
+
     private nextId: number = 0
     private gridSize: number = 6;
     public grid: Node[];
@@ -111,31 +114,25 @@ export class FruitGrid {
     public lives: number = 6;
     public points: number = 0;
 
-    constructor(init: number[][] = []) {
-        if (init.length < 1) {
-            const currentDate = new Date();
-            const truncatedDate = currentDate.toLocaleDateString();
-            const map = crypto.createHash('sha256').update(truncatedDate).digest('hex');
-            this.grid = new Array(this.gridSize * this.gridSize)
-                .fill(0)
-                .map((v, idx) => {
-                    return new Node(
-                        idx,
-                        // Math.floor(Math.random() * 12)
-                        // Math.floor((1.0 / parseInt(map.charAt(idx), 16)) * 18)
-                        Math.floor(parseInt(map.charAt(idx), 16) * 0.8)
-                    )
-                })
-            this.nextId = 36
+    constructor(seed?: string) {
+        const currentDate = new Date();
+        if (seed) {
+            this.seed = seed
+            this.rng = seedrandom(seed)
         } else {
-            this.grid = init.map(v => {
-                return new Node(v[0], v[1])
-            })
-            this.nextId = this.grid.reduce((a, b) => {
-                if (b.id >= a) return b.id + 1;
-                return a
-            }, 0)
+            const truncatedDate = currentDate.toLocaleDateString();
+            this.seed = truncatedDate
+            this.rng = seedrandom(truncatedDate);
         }
+        this.grid = new Array(this.gridSize * this.gridSize)
+            .fill(0)
+            .map((v, idx) => {
+                return new Node(
+                    idx,
+                    Math.floor(this.rng() * 12)
+                )
+            })
+        this.nextId = 36
     }
 
     // Direction:
@@ -212,7 +209,7 @@ export class FruitGrid {
                         // Grab a random fruit from next color and set to origin
                         this.points += GetFruitPoints(c.values[orig].value) + GetFruitPoints(c.values[orig + 1].value)
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
-                            + Math.floor(Math.random() * (FruitsQuant[c.values[orig].getColor()] - 1))
+                            + Math.floor(this.rng() * (FruitsQuant[c.values[orig].getColor()] - 1))
                         this.animations.push({ name: 'blink', position: c.indexes[orig], value: GetFruitByIndex(c.values[orig].value) })
                     }
                     // Remove target slot 
@@ -246,10 +243,9 @@ export class FruitGrid {
             grow: s.grow,
             mult: s.mult,
         }
-
         while (g.grow > 0) {
             g.values[this.gridSize - g.grow].id = this.nextId
-            g.values[this.gridSize - g.grow].value = Math.floor(Math.random() * (6 + g.mult));
+            g.values[this.gridSize - g.grow].value = Math.floor(this.rng() * (6 + g.mult));
             g.grow--;
             this.nextId++;
             this.animations.unshift({ name: 'grow', position: g.indexes[this.gridSize - g.grow] })

@@ -9,15 +9,16 @@ import Points from '@/components/points'
 import Lifes from '@/components/lifes';
 import AnimationsBoard from '@/components/animationsBoard';
 import AnimationsParticle from '@/components/animationsParticles';
+import EffectsBoard from '@/components/effectBoard';
 
 interface Props {
   imagePath: string,
-  fruitsArray: number[][],
+  seed: string
 }
 
-export default function Home({ imagePath, fruitsArray }: Props) {
+export default function Home({ imagePath, seed }: Props) {
 
-  const [fruits] = useState<FruitGrid>(new FruitGrid(fruitsArray))
+  const [fruits] = useState<FruitGrid>(new FruitGrid(seed))
   const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
   const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
@@ -107,7 +108,8 @@ export default function Home({ imagePath, fruitsArray }: Props) {
             })}
           </div>
           <AnimationsBoard lastAnimation={fruitsAnimation} />
-          <AnimationsParticle targetElement={points} lastAnimation={fruitsAnimation} />
+          <EffectsBoard lastAnimation={fruitsAnimation}></EffectsBoard>
+          {/* <AnimationsParticle targetElement={points} lastAnimation={fruitsAnimation} /> */}
         </div>
         <div className={styles.hud}>
           <div ref={points}><Points totalPoints={totalPoints} /></div>
@@ -126,7 +128,7 @@ export default function Home({ imagePath, fruitsArray }: Props) {
             🥭 - 16 Points<br />
             🥥 - 1000 Points
           </p>
-          <p>But remember, every time you make a move that doesn&apos;t result in a merge, you&apos;ll lose a precious ❤️. Keep an eye on those hearts because once they&apos;re all gone, the game comes to an end. But fear not, your remaining fruits on the grid won&apos;t go to waste! They&apos;ll be converted into valuable points.</p>
+          <p>But remember, every time you make a move that doesn&apos;t result in a merge, you&apos;ll lose a precious 🤍. Keep an eye on those hearts because once they&apos;re all gone, the game comes to an end. But fear not, your remaining fruits on the grid won&apos;t go to waste! They&apos;ll be converted into valuable points.</p>
           <p>Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score.</p>
         </div>
       </main >
@@ -160,5 +162,5 @@ export async function getServerSideProps() {
   svgString += "</svg>"
   const base64String = Buffer.from(svgString).toString('base64');
   // Pass data to the page via props
-  return { props: { imagePath: `data:image/svg+xml;base64,${base64String}`, fruitsArray: fruits.toArray() } }
+  return { props: { imagePath: `data:image/svg+xml;base64,${base64String}`, seed: fruits.seed } }
 }

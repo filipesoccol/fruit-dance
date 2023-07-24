@@ -1,7 +1,7 @@
 @import './colors.scss';
 @import './utilities.scss';
 
-$font-family: 'Ropa Sans', sans-serif;
+$font-family: 'Concert One', cursive;
 
 * {
   box-sizing: border-box;
@@ -70,18 +70,4 @@ h2 {
     background-size: 100px;
   }
 
-}
-
-@keyframes hue-animation {
-  0% {
-    filter: hue-rotate(-45deg);
-  }
-
-  50% {
-    filter: hue-rotate(45deg);
-  }
-
-  100% {
-    filter: hue-rotate(-45deg);
-  }
 }
