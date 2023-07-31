@@ -122,7 +122,7 @@ export class FruitGrid {
         } else {
             const truncatedDate = currentDate.toLocaleDateString();
             this.seed = truncatedDate
-            this.rng = seedrandom(truncatedDate);
+            this.rng = seedrandom(this.seed);
         }
         this.grid = new Array(this.gridSize * this.gridSize)
             .fill(0)
@@ -133,6 +133,18 @@ export class FruitGrid {
                 )
             })
         this.nextId = 36
+    }
+
+    // Reset game to the beggining
+    public reset(grid: number[]) {
+        this.regrow = false;
+        this.damage = false;
+        this.lives = 6;
+        this.points = 0;
+        this.rng = seedrandom(this.seed);
+        this.grid = grid.map((v, idx) => {
+            return new Node(idx, v);
+        })
     }
 
     // Direction:
@@ -179,6 +191,7 @@ export class FruitGrid {
         return s;
     }
 
+    // Join fruits in a slice and calculate growth and multiplication
     public consumeSlice(s: Slice): Slice {
         // Consumed
         const c: Slice = {              // C for consumed
@@ -196,12 +209,12 @@ export class FruitGrid {
         // grow = How much fruits to gros on this iteration
         // mult = Multiplier for this iteration
         let orig = 0;
-        let grow = 0;
         do {
             if (c.values[orig].value < 15) {
-                if (c.values[orig].value === c.values[orig + 1].value) c.mult++
+                // if (c.values[orig].value === c.values[orig + 1].value) c.mult++
                 if (c.values[orig].getColor() === c.values[orig + 1].getColor()) {
                     if (c.values[orig].value === 14) {
+                        // When merged a mango, regrow all grid
                         this.regrow = true
                         c.values[orig].value = 15
                         c.values[orig + 1].value = 16
@@ -218,12 +231,10 @@ export class FruitGrid {
                     c.values.push(new Node(this.nextId, 16));
                     this.damage = false
                     this.nextId++;
-                    grow++;
+                    c.grow++
                     orig++;
                 } else {
                     orig++;
-                    c.grow += grow;
-                    grow = 0;
                 }
             } else {
                 orig++;
@@ -235,8 +246,8 @@ export class FruitGrid {
         return c;
     }
 
+    // Grow some amount of fruits back
     public growSlice(s: Slice): Slice {
-        // Grown
         const g = {                      // g for Growth
             indexes: [...s.indexes],
             values: [...s.values],
@@ -248,10 +259,23 @@ export class FruitGrid {
             g.values[this.gridSize - g.grow].value = Math.floor(this.rng() * (6 + g.mult));
             g.grow--;
             this.nextId++;
-            this.animations.unshift({ name: 'grow', position: g.indexes[this.gridSize - g.grow] })
+            this.animations.unshift({ name: 'grow', position: g.indexes[this.gridSize - g.grow], value: '' })
         }
 
         return g;
+    }
+
+    // Glue the result slice back to grid
+    public glueSlice(s: Slice) {
+        for (let i = 0; i < this.gridSize; i++) {
+            this.grid[s.indexes[i]] = s.values[i]
+        }
+    }
+
+    public toArray(): number[][] {
+        return this.grid.map(n => {
+            return [n.id, n.value]
+        })
     }
 
     // Direction:
@@ -261,28 +285,27 @@ export class FruitGrid {
     // 3 - Right
     public endTurn(direction: number): EndTurnReturn {
         if (this.lives == 0) {
+            // There is no lifes left
             return {
                 grid: this.toArray(),
                 animations: this.animations.splice(0)
             }
         }
+        // Set damage to true in case it doesn't change
         this.damage = true;
         for (let row = 0; row < this.gridSize; row++) {
             let s = this.copyLine(direction, row);
             s = this.consumeSlice(s);
             s = this.growSlice(s);
-            for (let i = 0; i < this.gridSize; i++) {
-                this.grid[s.indexes[i]] = s.values[i]
-            }
+            this.glueSlice(s);
         }
         if (this.regrow) {
             for (let row = 0; row < this.gridSize; row++) {
                 let s = this.copyLine(direction, row);
+                // Sum one grow for each empty space on slice
                 s.grow = s.values.reduce((a, c) => a + (c.value == 16 ? 1 : 0), 0);
                 s = this.growSlice(s);
-                for (let i = 0; i < this.gridSize; i++) {
-                    this.grid[s.indexes[i]] = s.values[i];
-                }
+                this.glueSlice(s);
             }
         }
         this.regrow = false
@@ -293,9 +316,4 @@ export class FruitGrid {
         }
     }
 
-    public toArray(): number[][] {
-        return this.grid.map(n => {
-            return [n.id, n.value]
-        })
-    }
 }
