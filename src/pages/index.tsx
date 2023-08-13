@@ -116,7 +116,7 @@ export default function Home({ imagePath, seed }: Props) {
       return res.text()
     }).then((res) => {
       const gridChars = todayBest.grid.map(e => {
-        if (e < 16) return Fruits[GetFruitName(e)]
+        if (e < 16) return GetFruitByIndex(e)
         return "◾️"
       }).map((e, idx) => {
         if ((idx + 1) % 6 == 0) return e + '\n'
