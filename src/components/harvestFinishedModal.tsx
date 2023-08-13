@@ -8,7 +8,7 @@ interface Props {
     submit: () => void
 }
 
-export default function harvestFinishedModal({ points, reset, submit }: Props) {
+export default function HarvestFinishedModal({ points, reset, submit }: Props) {
 
     const [visible, setVisible] = useState<boolean>(false)
 
