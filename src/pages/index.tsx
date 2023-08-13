@@ -210,7 +210,7 @@ export default function Home({ imagePath, seed }: Props) {
           🍍🍌🍋 - 4 Points<br />
           🍑🍊 - 8 Points<br />
           🥭 - 16 Points<br />
-          🥥 - 1000 Points
+          🥥 - 100 Points
         </p>
         <p>But remember, every time you make a move that doesn&apos;t result in a merge, you&apos;ll lose a precious ❤︎. Keep an eye on those hearts because once they&apos;re all gone, the game comes to an end. But fear not, your remaining fruits on the grid won&apos;t go to waste! They&apos;ll be converted into valuable points.</p>
         <p>Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score.</p>
