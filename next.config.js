@@ -2,10 +2,10 @@
 const path = require('path')
 
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false,
   sassOptions: {
     includePaths: [path.join(__dirname, 'styles')],
-  },
+  }
 }
 
 module.exports = nextConfig

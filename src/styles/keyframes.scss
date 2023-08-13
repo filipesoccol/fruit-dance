@@ -1,0 +1,97 @@
+@import './utilities.scss';
+
+@keyframes rotate-background {
+    from {
+        background-position: 0px 0px;
+        background-size: 100px;
+    }
+
+    to {
+        background-position: -200px 0px;
+        background-size: 100px;
+    }
+
+}
+
+@keyframes hue-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes crescendoAnim {
+    0% {
+        transform: scale(0) rotate(90deg);
+        opacity: 1;
+    }
+
+    80% {
+        transform: scale(50);
+        opacity: 1;
+    }
+
+    99% {
+        transform: scale(50);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeinAnim {
+    0% {
+        transform: scale(50) rotate(360deg);
+        opacity: 1;
+    }
+
+    99% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes crescendoMessage {
+    0% {
+        background-position: 0px, 0px;
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    80% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+        background-position: 380px, 0px;
+    }
+}
+
+@keyframes backgroundScroll {
+    0% {
+        background-position: 0vw, 0px;
+    }
+
+    100% {
+        background-position: $max-width*2, 0px;
+    }
+}

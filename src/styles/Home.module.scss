@@ -18,46 +18,6 @@
   width: $max-width;
 }
 
-.mango {
-  animation: hue-animation 3s linear;
-  animation-iteration-count: infinite;
-  background-size: 600% 100% !important;
-  background: linear-gradient(-45deg,
-      $green 0% 25%,
-      $orange 25% 26%,
-      $red 26% 50%,
-      $red 50% 51%,
-      $yellow 51% 75%,
-      $yellow 75% 76%,
-      $green 76% 100%);
-}
-
-.orange,
-.peach {
-  background-color: hsla(23, 99%, 59%, 0.9) !important;
-}
-
-.banana,
-.lime,
-.pineapple {
-  background-color: hsla(48, 100%, 48%, 0.9) !important;
-}
-
-.strawberry,
-.cherry,
-.apple,
-.watermelon {
-  background-color: hsla(357, 100%, 61%, 0.9) !important;
-}
-
-.kiwi,
-.pear,
-.avocado,
-.melon,
-.greenapple {
-  background-color: hsla(87, 100%, 38%, 0.9) !important;
-}
-
 .holder {
   position: relative;
   width: 384px;
@@ -79,14 +39,14 @@
   padding: 1rem;
 
   & div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.5rem;
     aspect-ratio: 1;
-    text-align: center;
-    // background-color: $dark3;
     border-radius: 4px;
     box-shadow: 0px 0px 4px $dark1;
     font-size: 2.5rem;
-    width: 3.5rem;
-    height: 3.5rem;
   }
 }
 
@@ -99,6 +59,24 @@
   grid-template-columns: 1fr 1fr;
   width: 100%;
   padding: 0rem 1rem;
+}
+
+.lifes {
+  display: flex;
+  text-align: right;
+  font-size: 1.5em;
+  transform-origin: 50%;
+}
+
+.lifesLost {
+  transition: all 0.2s cubic-bezier(.01, -0.9, 1, .49);
+  opacity: 0.1;
+  transform: scale(0.2);
+}
+
+.points {
+  font-size: 1.7em;
+  font-weight: 800;
 }
 
 @media (max-width: 762px) {
@@ -114,15 +92,5 @@
     & div {
       box-shadow: 0px 0px 4px $light3;
     }
-  }
-}
-
-@keyframes hue-animation {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  100% {
-    background-position: 100% 50%;
   }
 }

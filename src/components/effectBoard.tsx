@@ -1,6 +1,7 @@
-import styles from '@/styles/Components.module.scss'
 import { useEffect, useState } from 'react';
 import { AnimationStructure } from '@/classes/fruits';
+
+import styles from '@/styles/Animations.module.scss'
 
 interface Props {
     lastAnimation: AnimationStructure[]

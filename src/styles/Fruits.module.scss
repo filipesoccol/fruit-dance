@@ -1,0 +1,41 @@
+@import './colors.scss';
+
+.mango {
+    animation: hue-animation 3s linear;
+    animation-iteration-count: infinite;
+    background-size: 600% 100% !important;
+    background: linear-gradient(-45deg,
+            $green 0% 25%,
+            $orange 25% 26%,
+            $red 26% 50%,
+            $red 50% 51%,
+            $yellow 51% 75%,
+            $yellow 75% 76%,
+            $green 76% 100%);
+}
+
+.orange,
+.peach {
+    background-color: hsla(23, 99%, 59%, 0.9) !important;
+}
+
+.banana,
+.lime,
+.pineapple {
+    background-color: hsla(48, 100%, 48%, 0.9) !important;
+}
+
+.strawberry,
+.cherry,
+.apple,
+.watermelon {
+    background-color: hsla(357, 100%, 61%, 0.9) !important;
+}
+
+.kiwi,
+.pear,
+.avocado,
+.melon,
+.greenapple {
+    background-color: hsla(87, 100%, 38%, 0.9) !important;
+}

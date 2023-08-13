@@ -1,23 +1,6 @@
 @import './colors.scss';
 @import './utilities.scss';
-
-.lifes {
-    display: flex;
-    text-align: right;
-    font-size: 1.5em;
-    transform-origin: 50%;
-}
-
-.lifesLost {
-    transition: all 0.2s cubic-bezier(.01, -0.9, 1, .49);
-    opacity: 0.1;
-    transform: scale(0.2);
-}
-
-.points {
-    font-size: 1.7em;
-    font-weight: 800;
-}
+@import './keyframes.scss';
 
 .animationHolder {
     display: grid;
@@ -109,6 +92,7 @@
     & div.message.empty {
         position: absolute;
         font-size: 5rem;
+        line-height: 5.2rem;
         color: $dark2;
         z-index: 1;
         transform: scale(0);
@@ -117,6 +101,7 @@
     & div.message.empty {
         position: absolute;
         font-size: 5rem;
+        line-height: 5.2rem;
         color: $dark2;
         z-index: 1;
         transform: scale(0);
@@ -125,6 +110,7 @@
     & div.message.regrow {
         position: absolute;
         font-size: 5rem;
+        line-height: 5.2rem;
         font-weight: 900;
         animation: crescendoMessage 0.8s;
         color: $dark3;
@@ -149,69 +135,6 @@
         transform: scale(0);
     }
 
-}
-
-@keyframes crescendoAnim {
-    0% {
-        transform: scale(0) rotate(90deg);
-        opacity: 1;
-    }
-
-    80% {
-        transform: scale(50);
-        opacity: 1;
-    }
-
-    99% {
-        transform: scale(50);
-        opacity: 0;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-    }
-}
-
-@keyframes fadeinAnim {
-    0% {
-        transform: scale(50) rotate(360deg);
-        opacity: 1;
-    }
-
-    99% {
-        transform: scale(0);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-    }
-}
-
-@keyframes crescendoMessage {
-    0% {
-        background-position: 0px, 0px;
-        transform: scale(0);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.2);
-        opacity: 1;
-    }
-
-    80% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-        background-position: 380px, 0px;
-    }
 }
 
 .particleHolder {

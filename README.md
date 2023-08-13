@@ -1,4 +1,4 @@
-# crop.day 🥭
+# fruit.dance 🥭.💃🏻
 
 ### How to play
 
@@ -23,3 +23,10 @@ Here follows the fruits evolution:
 But remember, every time you make a move that doesn't result in a merge, you'll lose a precious ❤️. Keep an eye on those hearts because once they're all gone, the game comes to an end. But fear not, your remaining fruits on the grid won't go to waste! They'll be converted into valuable points.
 
 Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score.
+
+Roadmap:
+
+[ ] Integrate Firebase
+[ ] i18n localization
+[ ] Sound option
+[ ] Reset board

@@ -32,7 +32,7 @@ export enum FruitRGBColors {
 export const FruitsNextLevel: number[] = [5, 9, 12, 14, 15, 0, 0]
 export const FruitsQuant: number[] = [5, 4, 3, 2, 1, 0, 0]
 export const FruitColors: number[] = [0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5];
-export const FruitPoints: number[] = [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 0, 100];
+export const FruitPoints: number[] = [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 100, 0];
 
 export const GetFruitByIndex = (index: number) => {
     return Object.values(Fruits)[index]
@@ -98,6 +98,12 @@ export interface EndTurnReturn {
     animations: AnimationStructure[]
 }
 
+export interface EndHarvestReturn {
+    grid: number[],
+    animations: AnimationStructure[],
+    points: number
+}
+
 export class FruitGrid {
 
     private rng;
@@ -133,6 +139,27 @@ export class FruitGrid {
                 )
             })
         this.nextId = 36
+    }
+
+    // Restart game to the beggining with same seed
+    public restart() {
+        this.rng = seedrandom(this.seed)
+        this.grid = new Array(this.gridSize * this.gridSize)
+            .fill(0)
+            .map((v, idx) => {
+                return new Node(
+                    idx,
+                    Math.floor(this.rng() * 12)
+                )
+            })
+        this.nextId = 36
+        this.lives = 6
+        this.points = 0
+        return {
+            grid: this.toArray(),
+            lives: this.lives,
+            points: this.points
+        }
     }
 
     // Reset game to the beggining
@@ -219,8 +246,9 @@ export class FruitGrid {
                         c.values[orig].value = 15
                         c.values[orig + 1].value = 16
                     } else {
-                        // Grab a random fruit from next color and set to origin
+                        // Sum points
                         this.points += GetFruitPoints(c.values[orig].value) + GetFruitPoints(c.values[orig + 1].value)
+                        // Grab a random fruit from next color and set to origin
                         c.values[orig].value = FruitsNextLevel[c.values[orig].getColor()]
                             + Math.floor(this.rng() * (FruitsQuant[c.values[orig].getColor()] - 1))
                         this.animations.push({ name: 'blink', position: c.indexes[orig], value: GetFruitByIndex(c.values[orig].value) })
@@ -272,6 +300,11 @@ export class FruitGrid {
         }
     }
 
+    // Count points contained in a slice
+    public countPoints(s: Slice) {
+        return s.values.reduce((acc, v) => acc + GetFruitPoints(v.value), 0)
+    }
+
     public toArray(): number[][] {
         return this.grid.map(n => {
             return [n.id, n.value]
@@ -313,6 +346,25 @@ export class FruitGrid {
         return {
             grid: this.toArray(),
             animations: this.animations.splice(0)
+        }
+    }
+
+    // Finalize count points, return grid and animation for the remaining elements
+    public endHarvest(): EndHarvestReturn {
+        let points = 0
+        for (let row = 0; row < this.gridSize; row++) {
+            let s = this.copyLine(2, row);
+            points += this.countPoints(s);
+        }
+        points += this.points
+        const grid = this.grid.map((e) => e.value)
+        const animations = grid.map(
+            (e, idx) => { return { name: 'blink', position: idx, value: GetFruitByIndex(e) } }
+        ).filter(e => e.value != '')
+        return {
+            grid,
+            animations,
+            points
         }
     }
 

@@ -1,0 +1,109 @@
+@import './colors.scss';
+@import './utilities.scss';
+@import './keyframes.scss';
+
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translate(0px, -100px);
+    background: radial-gradient(at top, $dark3, $dark2);
+    opacity: 0;
+    transition: all 0.2s ease-out;
+    width: $max-width;
+    aspect-ratio: 1;
+    color: $light1;
+    margin-bottom: 2rem;
+
+    &.visible {
+        opacity: 1;
+        transform: translate(0px, 0px);
+    }
+
+    .regrow {
+        font-size: 4rem;
+        line-height: 4.2rem;
+        font-weight: 900;
+        animation: backgroundScroll 2s linear;
+        animation-iteration-count: infinite;
+        text-align: center;
+        color: $dark3;
+        background-size: $max-width;
+        background-repeat: repeat;
+        background: linear-gradient(90deg,
+                $red 25%,
+                $orange 25%,
+                $orange 50%,
+                $green 50%,
+                $green 75%,
+                $yellow 75%,
+                $yellow 100%,
+                $red 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -moz-background-clip: text;
+        -moz-text-fill-color: transparent;
+        // z-index: 1;
+    }
+
+    .buttonHolder {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .buttonBase {
+        background: $dark1;
+        position: relative;
+        border: 2px solid $dark1;
+        border-radius: 10px;
+        translate: translate(0px, 20px);
+        margin: 20px 0px;
+
+        &:hover button {
+            transform: translate(0px, -10px);
+        }
+
+        button {
+            cursor: pointer;
+            background-color: $light1;
+            border-radius: 10px;
+            padding: 1rem;
+            border: 2px solid $dark2;
+            transform: translate(0px, -8px);
+            transition: all 0.1s;
+            width: 100%;
+            font-size: 1rem;
+            font-family: $font-family;
+        }
+
+        button:active {
+            transform: translate(0px, 0px);
+        }
+
+        button:disabled {
+            transform: translate(0px, 5px);
+            background-color: $dark3;
+        }
+
+        button.icon {
+            font-size: 28px;
+            line-height: 20px;
+            padding: 14px 20px 18px;
+        }
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .modal {
+        background: radial-gradient(at top, $light1, $light2);
+        color: $dark1;
+    }
+}

@@ -1,4 +1,4 @@
-import styles from '@/styles/Components.module.scss'
+import styles from '@/styles/Animations.module.scss'
 import { useEffect, useState } from 'react';
 import { Howl } from 'howler';
 import { AnimationStructure } from '@/classes/fruits';

@@ -1,5 +1,5 @@
 
-import styles from '@/styles/Components.module.scss'
+import styles from '@/styles/Home.module.scss'
 import { RefObject, useEffect, useState } from 'react';
 
 interface Props {
@@ -13,6 +13,7 @@ export default function Points({ totalPoints }: Props) {
     useEffect(() => {
         let timer = setTimeout(() => {
             setCurrentPoints((prev) => {
+                if (Math.abs(prev - totalPoints) < 2) return totalPoints
                 return Math.ceil(prev + ((totalPoints - prev) * 0.5))
             })
         }, 50)
