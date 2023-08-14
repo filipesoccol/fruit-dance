@@ -16,7 +16,7 @@ body {
   -webkit-font-smoothing: antialiased;
   background: $dark2;
   font-family: $font-family;
-  line-height: 1.1rem;
+  line-height: 1.2rem;
   font-size: 1rem;
   max-width: 100vw;
   overflow-x: hidden;
@@ -47,6 +47,12 @@ h2 {
   margin-bottom: 1rem;
 }
 
+hr {
+  border: 1px solid $light1;
+  margin: 1rem;
+  width: 100%;
+}
+
 @media (max-width: 762px) {
   .d-sm-none {
     display: none;
@@ -55,7 +61,11 @@ h2 {
 
 @media (prefers-color-scheme: light) {
   body {
-    color: $dark1;
+    color: $dark3;
     background: $light1;
+  }
+
+  hr {
+    border-color: $dark3;
   }
 }

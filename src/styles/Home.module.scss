@@ -46,12 +46,12 @@
     aspect-ratio: 1;
     border-radius: 4px;
     box-shadow: 0px 0px 4px $dark1;
-    font-size: 2.5rem;
+    font-size: 35px;
   }
 }
 
 .instructions {
-  padding: 1rem;
+  padding: 0rem 1rem;
 }
 
 .hud {
@@ -63,7 +63,7 @@
 
 .lifes {
   display: flex;
-  text-align: right;
+  justify-content: flex-end;
   font-size: 1.5em;
   transform-origin: 50%;
 }
@@ -79,6 +79,26 @@
   font-weight: 800;
 }
 
+.credits {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  & .avatar {
+    background-color: $light1;
+    border-radius: 100%;
+    padding: 0px;
+  }
+}
+
+.adsbygoogle {
+  display: inline-block;
+  position: fixed;
+  bottom: 0px;
+  width: 353px;
+  height: 60px;
+}
+
 @media (max-width: 762px) {
   .body {
     grid-template-columns: 1fr;
@@ -92,5 +112,9 @@
     & div {
       box-shadow: 0px 0px 4px $light3;
     }
+  }
+
+  .credits .avatar {
+    border: 2px solid $dark3;
   }
 }

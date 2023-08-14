@@ -11,6 +11,9 @@ import Lifes from '@/components/lifes';
 import AnimationsBoard from '@/components/animationsBoard';
 import EffectsBoard from '@/components/effectBoard';
 import HarvestFinishedModal from '@/components/harvestFinishedModal'
+import AdsComponent from '@/components/adsComponent';
+import Image from 'next/image';
+import Link from 'next/link';
 
 interface Props {
   imagePath: string,
@@ -199,7 +202,9 @@ export default function Home({ imagePath, seed }: Props) {
         <div ref={points}><Points totalPoints={totalPoints} /></div>
         <Lifes totalLifes={totalLives} />
       </div>
+      <hr />
       <div className={styles.instructions}>
+
         <h2>How to play:</h2>
         <p>Whether you&apos;re swiping on your mobile or arrow-smashing on your keyboard, it&apos;s time to mix and match those juicy fruits. Press them together and watch the magic happen as they transform into entirely new fruits! Remember, fruits of the same color or type can be combined.</p>
         <p>But hold on tight because we&apos;re saving the best for last. The ultimate fusion awaits when you successfully merge two mangoes. Prepare for a tropical twist as one of those mangoes turns into a coconut! Talk about a fruity surprise! And that&apos;s not all – once those mangoes unite, the grid gets a refreshing makeover. Green and red fruits will fill up the empty spaces, ready for you to keep on merging!</p>
@@ -214,6 +219,13 @@ export default function Home({ imagePath, seed }: Props) {
         </p>
         <p>But remember, every time you make a move that doesn&apos;t result in a merge, you&apos;ll lose a precious ❤︎. Keep an eye on those hearts because once they&apos;re all gone, the game comes to an end. But fear not, your remaining fruits on the grid won&apos;t go to waste! They&apos;ll be converted into valuable points.</p>
         <p>Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score.</p>
+      </div>
+      <hr />
+      <div className={styles.credits}>
+        <p>Created by</p>
+        <Link className={styles.avatar} href="https://twitter.com/filipesoccol" target='_blank'>
+          <Image src="/creator.png" alt="Creator avatar" width={80} height={80} />
+        </Link>
       </div>
     </main >
   )
