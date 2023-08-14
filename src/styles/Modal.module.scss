@@ -25,14 +25,14 @@
     }
 
     .regrow {
-        font-size: 4rem;
-        line-height: 4.2rem;
+        font-size: 3rem;
+        line-height: 3.2rem;
         font-weight: 900;
         animation: backgroundScroll 2s linear;
         animation-iteration-count: infinite;
         text-align: center;
         color: $dark3;
-        background-size: $max-width;
+        background-size: $max-width $max-width;
         background-repeat: repeat;
         background: linear-gradient(90deg,
                 $red 25%,
@@ -48,7 +48,6 @@
         -webkit-text-fill-color: transparent;
         -moz-background-clip: text;
         -moz-text-fill-color: transparent;
-        // z-index: 1;
     }
 
     .buttonHolder {

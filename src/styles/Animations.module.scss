@@ -115,7 +115,7 @@
         animation: crescendoMessage 0.8s;
         color: $dark3;
         /* Set the background size and repeat properties. */
-        background-size: 100%;
+        background-size: $max-width $max-width;
         background-repeat: repeat;
         background: linear-gradient(90deg,
                 $red 25%,
