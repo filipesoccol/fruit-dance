@@ -21,7 +21,7 @@ export default function HarvestFinishedModal({ points, reset, submit }: Props) {
             <div className={styles.regrow}>HARVEST FINISHED!</div>
             <div>Today best score: {points}</div>
             <div className={styles.buttonHolder}>
-                <Button onClick={reset}>↻</Button>
+                <Button onClick={reset}>Try Again</Button>
                 <Button onClick={submit}>Tweet Best Score</Button>
             </div>
         </div>
