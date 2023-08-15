@@ -14,10 +14,9 @@
     background: radial-gradient(at top, $dark3, $dark2);
     opacity: 0;
     transition: all 0.2s ease-out;
-    width: $max-width;
+    width: 100%;
     aspect-ratio: 1;
     color: $light1;
-    margin-bottom: 2rem;
 
     &.visible {
         opacity: 1;
@@ -90,12 +89,6 @@
         button:disabled {
             transform: translate(0px, 5px);
             background-color: $dark3;
-        }
-
-        button.icon {
-            font-size: 28px;
-            line-height: 20px;
-            padding: 14px 20px 18px;
         }
     }
 }

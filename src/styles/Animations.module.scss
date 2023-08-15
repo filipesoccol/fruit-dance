@@ -3,23 +3,23 @@
 @import './keyframes.scss';
 
 .animationHolder {
+    position: absolute;
+    background: transparent;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-    position: absolute;
     top: 0;
     left: 0;
     gap: 0.2rem;
-    background: transparent;
     color: $light1;
-    margin-bottom: 2rem;
+    width: 100%;
+    aspect-ratio: 1;
     padding: 1rem;
 
     & div {
+        width: 100%;
         aspect-ratio: 1;
         text-align: center;
         font-size: 2.5rem;
-        width: 3.5rem;
-        height: 3.5rem;
         transition: all 0.2s linear;
     }
 
@@ -54,9 +54,9 @@
     align-items: center;
     border-radius: 1rem;
     top: 0px;
-    left: 0;
-    width: 385px;
-    height: 385px;
+    left: 0px;
+    width: 100%;
+    aspect-ratio: 1;
     overflow: hidden;
     background: transparent;
     padding: 1rem;
@@ -135,47 +135,4 @@
         transform: scale(0);
     }
 
-}
-
-.particleHolder {
-    position: absolute;
-    top: 380px;
-    left: 0;
-    width: 380px;
-    height: 380px;
-    transform-origin: 0% 100%;
-    gap: 0.2rem;
-    background: transparent;
-    color: $light1;
-    margin-bottom: 2rem;
-    padding: 1rem;
-
-
-    & div {
-        position: absolute;
-        top: 0;
-        left: 0;
-        aspect-ratio: 1;
-        text-align: center;
-        font-size: 2.5rem;
-        width: 3.5rem;
-        height: 3.5rem;
-        transition: none;
-        transform: translate(0px, 0px);
-        background: transparent;
-        color: red;
-    }
-
-    & .blink {
-        background-color: #ff0000;
-        transition: none;
-    }
-
-    & .grow {
-        transition: none;
-    }
-
-    & .empty {
-        background-color: transparent;
-    }
 }

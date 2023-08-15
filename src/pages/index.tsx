@@ -187,7 +187,9 @@ export default function Home({ imagePath, seed }: Props) {
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
-            return <div key={f[0]} className={fruitStyles[GetFruitName(f[1])]}>{GetFruitByIndex(f[1])}</div>
+            return <div key={f[0]} className={fruitStyles[GetFruitName(f[1])]}>
+              {GetFruitByIndex(f[1])}
+            </div>
           })}
         </div>
         <AnimationsBoard lastAnimation={fruitsAnimation} />

@@ -55,7 +55,7 @@ export default function AnimationsBoard({ lastAnimation }: Props) {
         });
         return animations.map((a, idx) => {
             return <div key={idx} className={styles[a.name]}>
-                <svg width="56px" height="56px">
+                <svg width="100%" height="100%">
                     <circle className={styles[a.name]} cy="1.75rem" cx="1.75rem" r="26" stroke="transparent" fill="none" />
                 </svg>
             </div>

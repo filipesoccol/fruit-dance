@@ -6,8 +6,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 2rem auto;
-  max-width: 700px;
+  margin: 1rem auto;
+  max-width: $max-width;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   -khtml-user-select: none;
@@ -15,27 +15,27 @@
   -ms-user-select: none;
   user-select: none;
   outline: 0;
-  width: $max-width;
 }
 
 .holder {
   position: relative;
-  width: 384px;
-  height: 384px;
-  margin: 1rem;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 384px;
+  max-height: 384px;
+  margin-bottom: 1rem;
 }
 
 .board {
-  position: absolute;
   top: 0;
   left: 0;
   display: grid;
+  aspect-ratio: 1;
   box-shadow: -2px 2px 20px $dark3;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
   gap: 0.2rem;
   background: radial-gradient(at top, $dark3, $dark2);
   color: $light1;
-  margin-bottom: 2rem;
   padding: 1rem;
 
   & div {
@@ -44,8 +44,7 @@
     align-items: center;
     padding: 0;
     font-size: 1.8rem;
-    width: 3.5rem;
-    height: 3.5rem;
+    aspect-ratio: 1;
     border-radius: 4px;
     box-shadow: 0px 0px 4px $dark3;
   }
@@ -76,7 +75,7 @@
 }
 
 .points {
-  font-size: 1.7em;
+  font-size: 1.4em;
   font-weight: 800;
 }
 
