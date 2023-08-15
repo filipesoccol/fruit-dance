@@ -1,9 +1,9 @@
-import Head from 'next/head'
+
 import styles from '@/styles/Home.module.scss'
 import fruitStyles from '@/styles/Fruits.module.scss'
 
-import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName, Fruits } from '@/classes/fruits'
-import { useEffect, useMemo, useRef, useState, KeyboardEvent } from 'react';
+import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName } from '@/classes/fruits'
+import { useEffect, useRef, useState, KeyboardEvent } from 'react';
 import { useSwipeable } from 'react-swipeable';
 
 import Points from '@/components/points'
@@ -16,7 +16,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 interface Props {
-  imagePath: string,
   seed: string
 }
 
@@ -26,7 +25,7 @@ interface TodayBest {
   seed: string
 }
 
-export default function Home({ imagePath, seed }: Props) {
+export default function Home({ seed }: Props) {
 
   const saveScore = (grid: number[], points: number): TodayBest => {
     const data: TodayBest = {
@@ -181,9 +180,6 @@ export default function Home({ imagePath, seed }: Props) {
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      <Head>
-        <link rel="icon" href={imagePath} />
-      </Head>
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
@@ -240,24 +236,24 @@ export async function getServerSideProps() {
   const size = 200
   const gridCols = 6
   const squareSize = size / gridCols;
-  let svgString = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200">`;
 
   const fruits = new FruitGrid()
 
-  for (let i = 0; i < gridCols; i++) {
-    for (let j = 0; j < gridCols; j++) {
-      const rect = `<rect
-        x="${j * squareSize}" 
-        y="${i * squareSize}"
-        width="${squareSize}"
-        height="${squareSize}"
-        fill="${fruits.grid[i * gridCols + j].getRGBColor()}"
-        /> `;
-      svgString += rect;
-    }
-  }
-  svgString += "</svg>"
-  const base64String = Buffer.from(svgString).toString('base64');
+  // let svgString = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200">`;
+  // for (let i = 0; i < gridCols; i++) {
+  //   for (let j = 0; j < gridCols; j++) {
+  //     const rect = `<rect
+  //       x="${j * squareSize}" 
+  //       y="${i * squareSize}"
+  //       width="${squareSize}"
+  //       height="${squareSize}"
+  //       fill="${fruits.grid[i * gridCols + j].getRGBColor()}"
+  //       /> `;
+  //     svgString += rect;
+  //   }
+  // }
+  // svgString += "</svg>"
+  // const base64String = Buffer.from(svgString).toString('base64');
   // Pass data to the page via props
-  return { props: { imagePath: `data:image/svg+xml;base64,${base64String}`, seed: fruits.seed } }
+  return { props: { seed: fruits.seed } }
 }
