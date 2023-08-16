@@ -6,9 +6,10 @@ interface Props {
     points: number
     reset: () => void
     submit: () => void
+    dict: any
 }
 
-export default function HarvestFinishedModal({ points, reset, submit }: Props) {
+export default function HarvestFinishedModal({ points, reset, submit, dict }: Props) {
 
     const [visible, setVisible] = useState<boolean>(false)
 
@@ -18,11 +19,11 @@ export default function HarvestFinishedModal({ points, reset, submit }: Props) {
 
     return (
         <div className={`${styles.modal} ${visible ? styles.visible : ''}`}>
-            <div className={styles.regrow}>HARVEST FINISHED!</div>
-            <div>Today best score: {points}</div>
+            <div className={styles.regrow}>{dict.gameover.title}</div>
+            <div>{dict.gameover.best} {points}</div>
             <div className={styles.buttonHolder}>
-                <Button onClick={reset}>Try Again</Button>
-                <Button onClick={submit}>Tweet Best Score</Button>
+                <Button onClick={reset}>{dict.gameover.tryagain}</Button>
+                <Button onClick={submit}>{dict.gameover.tweet}</Button>
             </div>
         </div>
     )

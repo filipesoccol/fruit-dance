@@ -4,9 +4,10 @@ import { RefObject, useEffect, useState } from 'react';
 
 interface Props {
     totalPoints: number
+    dict: any
 }
 
-export default function Points({ totalPoints }: Props) {
+export default function Points({ totalPoints, dict }: Props) {
 
     const [currentPoints, setCurrentPoints] = useState<number>(0);
 
@@ -23,6 +24,6 @@ export default function Points({ totalPoints }: Props) {
     }, [totalPoints, currentPoints]);
 
     return (
-        <div className={styles.points}>Points: {currentPoints}</div>
+        <div className={styles.points}>{dict.points}: {currentPoints}</div>
     )
 }

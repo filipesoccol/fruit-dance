@@ -5,9 +5,10 @@ import styles from '@/styles/Animations.module.scss'
 
 interface Props {
     lastAnimation: AnimationStructure[]
+    dict: any
 }
 
-export default function EffectsBoard({ lastAnimation }: Props) {
+export default function EffectsBoard({ lastAnimation, dict }: Props) {
 
     const [animation, setAnimation] = useState<string>('empty')
 
@@ -27,7 +28,7 @@ export default function EffectsBoard({ lastAnimation }: Props) {
                     id="Fill"
                 />
             </svg>
-            <div className={styles.message + ' ' + styles[animation]}>REGROW</div>
+            <div className={styles.message + ' ' + styles[animation]}>{dict.effects.regrow}</div>
         </div>
     )
 }

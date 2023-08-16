@@ -3,9 +3,8 @@
 @import './keyframes.scss';
 
 .modal {
-    position: absolute;
-    top: 0;
-    left: 0;
+    grid-row-start: 1;
+    grid-column-start: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -52,10 +51,12 @@
 
     .buttonHolder {
         display: flex;
+        flex-wrap: wrap;
         flex-direction: row;
         justify-content: center;
         align-items: center;
         gap: 10px;
+        margin-top: 20px;
     }
 
     .buttonBase {
@@ -64,7 +65,6 @@
         border: 2px solid $dark1;
         border-radius: 10px;
         translate: translate(0px, 20px);
-        margin: 20px 0px;
 
         &:hover button {
             transform: translate(0px, -10px);

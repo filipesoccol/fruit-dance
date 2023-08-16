@@ -17,15 +17,16 @@ import Link from 'next/link';
 
 interface Props {
   seed: string
+  dict: any
 }
 
 interface TodayBest {
   grid: number[],
   points: number,
-  seed: string
+  seed: string,
 }
 
-export default function Home({ seed }: Props) {
+export default function Home({ seed, dict }: Props) {
 
   const saveScore = (grid: number[], points: number): TodayBest => {
     const data: TodayBest = {
@@ -124,7 +125,8 @@ export default function Home({ seed }: Props) {
         if ((idx + 1) % 6 == 0) return e + '\n'
         return e
       })
-      let message = `I scored ${todayBest.points} points in today's harvest at fruit.dance!\n`
+      // let message = `I scored ${todayBest.points} points in today's harvest at fruit.dance!\n`
+      let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
       message += gridChars.join('')
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
     })
@@ -189,38 +191,39 @@ export default function Home({ seed }: Props) {
           })}
         </div>
         <AnimationsBoard lastAnimation={fruitsAnimation} />
-        <EffectsBoard lastAnimation={fruitsAnimation}></EffectsBoard>
+        <EffectsBoard lastAnimation={fruitsAnimation} dict={dict}></EffectsBoard>
         {showHarvestFinished ? <HarvestFinishedModal
           points={todayBest.points}
           reset={restart}
           submit={submitTodayBest}
+          dict={dict}
         ></HarvestFinishedModal> : null}
       </div>
       <div className={styles.hud}>
-        <div ref={points}><Points totalPoints={totalPoints} /></div>
+        <div ref={points}><Points totalPoints={totalPoints} dict={dict} /></div>
         <Lifes totalLifes={totalLives} />
       </div>
       <hr />
       <div className={styles.instructions}>
 
-        <h2>How to play:</h2>
-        <p>Whether you&apos;re swiping on your mobile or arrow-smashing on your keyboard, it&apos;s time to mix and match those juicy fruits. Press them together and watch the magic happen as they transform into entirely new fruits! Remember, fruits of the same color or type can be combined.</p>
-        <p>But hold on tight because we&apos;re saving the best for last. The ultimate fusion awaits when you successfully merge two mangoes. Prepare for a tropical twist as one of those mangoes turns into a coconut! Talk about a fruity surprise! And that&apos;s not all – once those mangoes unite, the grid gets a refreshing makeover. Green and red fruits will fill up the empty spaces, ready for you to keep on merging!</p>
+        <h2>{dict.howtoplay.title}</h2>
+        <p>{dict.howtoplay.part1}</p>
+        <p>{dict.howtoplay.part2}</p>
         <p>
-          Here follows the fruits evolution:<br />
-          🍐🍈🍏🥝🥑 - 1 Points<br />
-          🍒🍓🍎🍉 - 2 Points<br />
-          🍍🍌🍋 - 4 Points<br />
-          🍑🍊 - 8 Points<br />
-          🥭 - 16 Points<br />
-          🥥 - 100 Points
+          {dict.howtoplay.part3}<br />
+          {dict.howtoplay.part4}<br />
+          {dict.howtoplay.part5}<br />
+          {dict.howtoplay.part6}<br />
+          {dict.howtoplay.part7}<br />
+          {dict.howtoplay.part8}<br />
+          {dict.howtoplay.part9}
         </p>
-        <p>But remember, every time you make a move that doesn&apos;t result in a merge, you&apos;ll lose a precious ✦. Keep an eye on those hearts because once they&apos;re all gone, the game comes to an end. But fear not, your remaining fruits on the grid won&apos;t go to waste! They&apos;ll be converted into valuable points.</p>
-        <p>Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score.</p>
+        <p>{dict.howtoplay.part10}</p>
+        <p>{dict.howtoplay.part11}</p>
       </div>
       <hr />
       <div className={styles.credits}>
-        <p>Created by</p>
+        <p>{dict.credits}</p>
         <Link className={styles.avatar} href="https://twitter.com/filipesoccol" target='_blank'>
           <Image src="/creator.png" alt="Creator avatar" width={80} height={80} />
         </Link>
@@ -229,31 +232,15 @@ export default function Home({ seed }: Props) {
   )
 }
 
-// This gets called on every request
-export async function getServerSideProps() {
-  // Fetch data from external API
+interface ServerProp {
+  locale: string
+}
 
-  const size = 200
-  const gridCols = 6
-  const squareSize = size / gridCols;
+export async function getServerSideProps({ locale }: ServerProp) {
 
   const fruits = new FruitGrid()
 
-  // let svgString = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200">`;
-  // for (let i = 0; i < gridCols; i++) {
-  //   for (let j = 0; j < gridCols; j++) {
-  //     const rect = `<rect
-  //       x="${j * squareSize}" 
-  //       y="${i * squareSize}"
-  //       width="${squareSize}"
-  //       height="${squareSize}"
-  //       fill="${fruits.grid[i * gridCols + j].getRGBColor()}"
-  //       /> `;
-  //     svgString += rect;
-  //   }
-  // }
-  // svgString += "</svg>"
-  // const base64String = Buffer.from(svgString).toString('base64');
-  // Pass data to the page via props
-  return { props: { seed: fruits.seed } }
+  const dict = await import(`../dictionaries/${locale}`);
+
+  return { props: { seed: fruits.seed, dict: JSON.parse(JSON.stringify(dict)) } }
 }

@@ -1,0 +1,28 @@
+{
+  "points": "Pontos",
+  "howtoplay": {
+    "title": "Como Jogar:",
+    "part1": "Seja deslizando no seu celular ou martelando as teclas no seu teclado, é hora de misturar e combinar essas suculentas frutas. Pressione-as juntas e observe a magia acontecer quando se transformam em frutas totalmente novas! Lembre-se, frutas da mesma cor ou tipo podem ser combinadas.",
+    "part2": "Mas segure-se firme, porque estamos guardando o melhor para o final. A fusão definitiva acontece quando você mescla com sucesso duas mangas. Prepare-se para uma reviravolta tropical, já que uma dessas mangas se transforma em um coco! Que surpresa frutada! E isso não é tudo - uma vez que essas mangas se unem, a grade ganha uma reforma refrescante. Frutas verdes e vermelhas vão preencher os espaços vazios, prontas para você continuar mesclando!",
+    "part3": "Segue a evolução das frutas:",
+    "part4": "🍐🍈🍏🥝🥑 - 1 Ponto",
+    "part5": "🍒🍓🍎🍉 - 2 Pontos",
+    "part6": "🍍🍌🍋 - 4 Pontos",
+    "part7": "🍑🍊 - 8 Pontos",
+    "part8": "🥭 - 16 Pontos",
+    "part9": "🥥 - 100 Pontos",
+    "part10": "Mas lembre-se, toda vez que você faz um movimento que não resulta em uma fusão, você perderá um precioso ✦. Fique de olho nesses corações, porque uma vez que todos desaparecerem, o jogo acaba. Mas não tema, as frutas restantes na grade não serão desperdiçadas! Elas serão convertidas em pontos valiosos.",
+    "part11": "Se sentindo competitivo? Mostre suas habilidades de fusão de frutas nas redes sociais e desafie outros jogadores a superar sua pontuação máxima."
+  },
+  "credits": "Criado por",
+  "effects": {
+    "regrow": "REGENERAR"
+  },
+  "gameover": {
+    "title": "COLHEITA TERMINADA!",
+    "best": "Melhor pontuação hoje",
+    "tryagain": "Tentar Novamente",
+    "tweet": "Tweetar Melhor Pontuação",
+    "postmessage": "Marquei {points} pontos na colheita de hoje em fruit.dance!\n"
+  }
+}

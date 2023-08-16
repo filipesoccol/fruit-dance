@@ -18,8 +18,13 @@
 }
 
 .holder {
-  position: relative;
+  // position: relative;
+  // display: flex;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
   width: 100%;
+  height: 100%;
   aspect-ratio: 1;
   max-width: 384px;
   max-height: 384px;
@@ -27,24 +32,26 @@
 }
 
 .board {
-  top: 0;
-  left: 0;
-  display: grid;
-  aspect-ratio: 1;
-  box-shadow: -2px 2px 20px $dark3;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-area: 1 / 1 / 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-width: 100%;
   gap: 0.2rem;
+  padding: 1rem;
+  box-shadow: -2px 2px 20px $dark3;
   background: radial-gradient(at top, $dark3, $dark2);
   color: $light1;
-  padding: 1rem;
 
   & div {
     display: flex;
+    height: 15.5%;
+    flex-basis: 15.5%;
     justify-content: center;
     align-items: center;
     font-size: 2em;
     font-family: system-ui;
-    aspect-ratio: 1;
     border-radius: 4px;
     box-shadow: 0px 0px 4px $dark3;
   }

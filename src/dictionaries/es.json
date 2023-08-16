@@ -1,0 +1,28 @@
+{
+  "points": "Puntos",
+  "howtoplay": {
+    "title": "Cómo Jugar:",
+    "part1": "Ya sea deslizando en tu móvil o aplastando teclas en tu teclado, es hora de mezclar y combinar esas jugosas frutas. Presiónalas juntas y observa cómo ocurre la magia al transformarse en frutas completamente nuevas. Recuerda, las frutas del mismo color o tipo se pueden combinar.",
+    "part2": "Pero agárrate fuerte porque estamos guardando lo mejor para el final. La fusión definitiva te espera cuando fusionas exitosamente dos mangos. ¡Prepárate para un giro tropical cuando uno de esos mangos se convierte en coco! ¡Hablando de una sorpresa frutal! Y eso no es todo: una vez que esos mangos se unen, la cuadrícula obtiene una renovación refrescante. Las frutas verdes y rojas llenarán los espacios vacíos, ¡listas para que sigas fusionando!",
+    "part3": "Aquí sigue la evolución de las frutas:",
+    "part4": "🍐🍈🍏🥝🥑 - 1 Punto",
+    "part5": "🍒🍓🍎🍉 - 2 Puntos",
+    "part6": "🍍🍌🍋 - 4 Puntos",
+    "part7": "🍑🍊 - 8 Puntos",
+    "part8": "🥭 - 16 Puntos",
+    "part9": "🥥 - 100 Puntos",
+    "part10": "Pero recuerda, cada vez que hagas un movimiento que no resulte en una fusión, perderás un valioso ✦. Mantén un ojo en esos corazones porque una vez que se agoten, el juego llega a su fin. ¡Pero no temas, tus frutas restantes en la cuadrícula no se desperdiciarán! Se convertirán en puntos valiosos.",
+    "part11": "¿Te sientes competitivo? Presume tus habilidades para fusionar frutas en las redes sociales y desafía a otros jugadores a superar tu puntuación más alta."
+  },
+  "credits": "Creado por",
+  "effects": {
+    "regrow": "REGENERAR"
+  },
+  "gameover": {
+    "title": "¡COSECHA TERMINADA!",
+    "best": "Mejor puntuación de hoy",
+    "tryagain": "Intentar de Nuevo",
+    "tweet": "Tuitear Mejor Puntuación",
+    "postmessage": "¡Obtuve {points} puntos en la cosecha de hoy en fruit.dance!\n"
+  }
+}

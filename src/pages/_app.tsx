@@ -1,14 +1,10 @@
 import '@/styles/globals.scss'
-import { Concert_One } from 'next/font/google'
+import localFont from 'next/font/local'
+// Font files can be colocated inside of `pages`
 import type { AppProps } from 'next/app'
 import Head from 'next/head'
 
-// If loading a variable font, you don't need to specify the font weight
-const concert = Concert_One({
-  weight: ['400'],
-  subsets: ['latin'],
-  variable: '--font-concert-one'
-})
+const concert = localFont({ src: '../fonts/ConcertOne-Regular.ttf' })
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
