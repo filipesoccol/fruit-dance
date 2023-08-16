@@ -119,16 +119,16 @@ export default function Home({ seed, community, dict }: Props) {
     }).then((res) => {
       return res.text()
     }).then((res) => {
-      const gridChars = todayBest.grid.map(e => {
-        if (e < 16) return GetFruitByIndex(e)
-        return "◾️"
-      }).map((e, idx) => {
-        if ((idx + 1) % 6 == 0) return e + '\n'
-        return e
-      })
-      let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
-      message += gridChars.join('')
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
+      // const gridChars = todayBest.grid.map(e => {
+      //   if (e < 16) return GetFruitByIndex(e)
+      //   return "◾️"
+      // }).map((e, idx) => {
+      //   if ((idx + 1) % 6 == 0) return e + '\n'
+      //   return e
+      // })
+      // let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
+      // message += gridChars.join('')
+      // window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
     })
   }
 
