@@ -16,7 +16,7 @@
   },
   "credits": "作成者",
   "effects": {
-    "regrow": "再生"
+    "regrow": "再植する"
   },
   "gameover": {
     "title": "収穫終了！",

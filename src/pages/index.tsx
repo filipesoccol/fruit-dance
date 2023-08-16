@@ -17,6 +17,7 @@ import Link from 'next/link';
 
 interface Props {
   seed: string
+  community: { points: number }
   dict: any
 }
 
@@ -26,7 +27,7 @@ interface TodayBest {
   seed: string,
 }
 
-export default function Home({ seed, dict }: Props) {
+export default function Home({ seed, community, dict }: Props) {
 
   const saveScore = (grid: number[], points: number): TodayBest => {
     const data: TodayBest = {
@@ -125,7 +126,6 @@ export default function Home({ seed, dict }: Props) {
         if ((idx + 1) % 6 == 0) return e + '\n'
         return e
       })
-      // let message = `I scored ${todayBest.points} points in today's harvest at fruit.dance!\n`
       let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
       message += gridChars.join('')
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
@@ -182,6 +182,7 @@ export default function Home({ seed, dict }: Props) {
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
+      <div>{community.points}</div>
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
@@ -240,7 +241,10 @@ export async function getServerSideProps({ locale }: ServerProp) {
 
   const fruits = new FruitGrid()
 
+  const req = await fetch(`https://fruit.dance/api/load-top-score/`)
+  const data: any = await req.json()
+
   const dict = await import(`../dictionaries/${locale}`);
 
-  return { props: { seed: fruits.seed, dict: JSON.parse(JSON.stringify(dict)) } }
+  return { props: { seed: fruits.seed, community: data, dict: JSON.parse(JSON.stringify(dict)) } }
 }

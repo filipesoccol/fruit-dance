@@ -16,13 +16,13 @@
   },
   "credits": "Criado por",
   "effects": {
-    "regrow": "REGENERAR"
+    "regrow": "REPLANTAR"
   },
   "gameover": {
     "title": "COLHEITA TERMINADA!",
     "best": "Melhor pontuação hoje",
     "tryagain": "Tentar Novamente",
-    "tweet": "Tweetar Melhor Pontuação",
+    "tweet": "Twitar Melhor Pontuação",
     "postmessage": "Marquei {points} pontos na colheita de hoje em fruit.dance!\n"
   }
 }

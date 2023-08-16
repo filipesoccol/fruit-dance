@@ -16,7 +16,7 @@
   },
   "credits": "Created by",
   "effects": {
-    "regrow": "REGROW"
+    "regrow": "REPLANT"
   },
   "gameover": {
     "title": "HARVEST FINISHED!",

@@ -2,6 +2,7 @@ import { cookies } from 'next/headers'
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, updateDoc, arrayUnion, setDoc } from "firebase/firestore"
+import { FruitGrid } from '@/classes/fruits';
 // Your web app's Firebase configuration
 const firebaseConfig = {
     apiKey: process.env.FIREBASE_KEY,
@@ -28,14 +29,21 @@ export async function POST(
         const app = initializeApp(firebaseConfig)
         const db = getFirestore(app)
 
+        const fruits = new FruitGrid()
         const body = await req.json()
+
         if (!body.seed) throw new Error('No Seed defined.')
+        if (body.seed != fruits.seed) throw new Error('Different seed from the server.')
         if (!body.points) throw new Error('No points to be verified.')
         if (body.grid.length < 36) throw new Error('Grid size incorrect.')
 
         const userRef = doc(db, 'users', userId.value);
         await updateDoc(userRef, {
             points: arrayUnion(body)
+        })
+        const pointsRef = doc(db, 'seeds', fruits.seed.replaceAll('/', '-'));
+        await updateDoc(pointsRef, {
+            points: body.points
         })
         // Handle the request from the allowed origin
         return new Response('Score saved.', {
@@ -44,7 +52,7 @@ export async function POST(
     } catch (err: any) {
         // Reject the request with a 403 Forbidden status
         console.log(err)
-        return new Response('err.message', {
+        return new Response(JSON.stringify(err.message), {
             status: 403
         });
     }
