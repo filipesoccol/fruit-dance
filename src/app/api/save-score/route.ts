@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getFirestore, doc, updateDoc, arrayUnion, setDoc } from "firebase/firestore"
+import { getFirestore, doc, updateDoc, arrayUnion, setDoc, getDoc } from "firebase/firestore"
 import { FruitGrid } from '@/classes/fruits';
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -41,10 +41,21 @@ export async function POST(
         await updateDoc(userRef, {
             points: arrayUnion(body)
         })
-        const pointsRef = doc(db, 'seeds', fruits.seed.replaceAll('/', '-'));
-        await updateDoc(pointsRef, {
-            points: body.points
-        })
+
+        const scoreRef = doc(db, 'seeds', fruits.seed.replaceAll('/', '-'));
+        const currentScore = await getDoc(scoreRef)
+
+        if (!currentScore.exists()) {
+            // console.log('WILL CREATE', currentScore.data())
+            await setDoc(scoreRef, {
+                points: body.points
+            })
+        } else if (body.points > currentScore.data().points) {
+            // console.log('WILL UPDATE', currentScore.data())
+            await updateDoc(scoreRef, {
+                points: body.points
+            })
+        }
         // Handle the request from the allowed origin
         return new Response('Score saved.', {
             status: 200
