@@ -16,12 +16,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { userAgent } from 'next/server';
 import { BaseContext } from 'next/dist/shared/lib/utils';
+import Head from 'next/head';
 
 interface Props {
   seed: string
   community: { points: number }
   isMobile: boolean
   dict: any
+  locale: string
 }
 
 interface TodayBest {
@@ -31,7 +33,7 @@ interface TodayBest {
   moves: number[]
 }
 
-export default function Home({ seed, community, isMobile, dict }: Props) {
+export default function Home({ seed, community, isMobile, dict, locale }: Props) {
 
   const saveScore = (grid: number[], points: number, moves: number[]): TodayBest => {
     const data: TodayBest = {
@@ -199,6 +201,9 @@ export default function Home({ seed, community, isMobile, dict }: Props) {
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
+      <Head>
+        <html lang={locale} />
+      </Head>
       <h1>🥭.💃🏻</h1>
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
@@ -257,7 +262,6 @@ export async function getServerSideProps(context: any) {
   const fruits = new FruitGrid()
   const userAgent = context.req.headers['user-agent'];
   const isMobile = Boolean(userAgent.match(/iPhone|iPad|iPod|Android/i))
-  console.log('IS MOBILE:', isMobile)
   const req = await fetch(`https://fruit.dance/api/load-top-score/`)
   const data: any = await req.json()
   const dict = await import(`../dictionaries/${context.locale}`);
@@ -267,7 +271,8 @@ export async function getServerSideProps(context: any) {
       seed: fruits.seed,
       community: data,
       isMobile,
-      dict: JSON.parse(JSON.stringify(dict))
+      dict: JSON.parse(JSON.stringify(dict)),
+      locale: context.locale
     }
   }
 }

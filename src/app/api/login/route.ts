@@ -21,8 +21,6 @@ export async function GET(
   const allowedOrigin = process.env.ALLOWED_HOST
   const requestOrigin = req.headers.get('host');
 
-  console.log(requestOrigin)
-
   if (allowedOrigin === requestOrigin) {
     if (!cookies().get('userId')) {
       const newUser = uuidv4()
