@@ -3,7 +3,7 @@ import styles from '@/styles/Home.module.scss'
 import fruitStyles from '@/styles/Fruits.module.scss'
 
 import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName } from '@/classes/fruits'
-import { useEffect, useRef, useState, KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, KeyboardEvent, Context } from 'react';
 import { useSwipeable } from 'react-swipeable';
 
 import Points from '@/components/points'
@@ -14,10 +14,13 @@ import HarvestFinishedModal from '@/components/harvestFinishedModal'
 import AdsComponent from '@/components/adsComponent';
 import Image from 'next/image';
 import Link from 'next/link';
+import { userAgent } from 'next/server';
+import { BaseContext } from 'next/dist/shared/lib/utils';
 
 interface Props {
   seed: string
   community: { points: number }
+  isMobile: boolean
   dict: any
 }
 
@@ -28,7 +31,7 @@ interface TodayBest {
   moves: number[]
 }
 
-export default function Home({ seed, community, dict }: Props) {
+export default function Home({ seed, community, isMobile, dict }: Props) {
 
   const saveScore = (grid: number[], points: number, moves: number[]): TodayBest => {
     const data: TodayBest = {
@@ -120,22 +123,29 @@ export default function Home({ seed, community, dict }: Props) {
   }
 
   const submitTodayBest = () => {
+    const gridChars = todayBest.grid.map(e => {
+      if (e < 16) return GetFruitByIndex(e)
+      return "◾️"
+    }).map((e, idx) => {
+      if ((idx + 1) % 6 == 0) return e + '\n'
+      return e
+    })
+    let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
+    message += gridChars.join('')
+    if (isMobile) {
+      // iOS & Android Deeplink
+      window.open(`twitter://post?message=${encodeURIComponent(message)}`)
+    } else {
+      // Windows/Linux/MacOS
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
+    }
     fetch(new URL(`${window.location.origin}/api/save-score`), {
       method: 'POST',
       body: JSON.stringify(todayBest)
     }).then((res) => {
       return res.text()
     }).then((res) => {
-      // const gridChars = todayBest.grid.map(e => {
-      //   if (e < 16) return GetFruitByIndex(e)
-      //   return "◾️"
-      // }).map((e, idx) => {
-      //   if ((idx + 1) % 6 == 0) return e + '\n'
-      //   return e
-      // })
-      // let message = dict.gameover.postmessage.replace('{points}', todayBest.points)
-      // message += gridChars.join('')
-      // window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
+      console.log(res)
     })
   }
 
@@ -189,7 +199,7 @@ export default function Home({ seed, community, dict }: Props) {
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      <div>{community.points}</div>
+      <h1>🥭.💃🏻</h1>
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
@@ -215,17 +225,19 @@ export default function Home({ seed, community, dict }: Props) {
       <div className={styles.instructions}>
 
         <h2>{dict.howtoplay.title}</h2>
-        <p>{dict.howtoplay.part1}</p>
+        <h3>{dict.howtoplay.part1}</h3>
         <p>{dict.howtoplay.part2}</p>
-        <p>
-          {dict.howtoplay.part3}<br />
-          {dict.howtoplay.part4}<br />
-          {dict.howtoplay.part5}<br />
-          {dict.howtoplay.part6}<br />
-          {dict.howtoplay.part7}<br />
-          {dict.howtoplay.part8}<br />
-          {dict.howtoplay.part9}
-        </p>
+        <p>{dict.howtoplay.part3}</p>
+        <div>
+          <ul>
+            <li>{dict.howtoplay.part4}</li>
+            <li>{dict.howtoplay.part5}</li>
+            <li>{dict.howtoplay.part6}</li>
+            <li>{dict.howtoplay.part7}</li>
+            <li>{dict.howtoplay.part8}</li>
+            <li>{dict.howtoplay.part9}</li>
+          </ul>
+        </div>
         <p>{dict.howtoplay.part10}</p>
         <p>{dict.howtoplay.part11}</p>
       </div>
@@ -240,18 +252,22 @@ export default function Home({ seed, community, dict }: Props) {
   )
 }
 
-interface ServerProp {
-  locale: string
-}
-
-export async function getServerSideProps({ locale }: ServerProp) {
+export async function getServerSideProps(context: any) {
 
   const fruits = new FruitGrid()
-
+  const userAgent = context.req.headers['user-agent'];
+  const isMobile = Boolean(userAgent.match(/iPhone|iPad|iPod|Android/i))
+  console.log('IS MOBILE:', isMobile)
   const req = await fetch(`https://fruit.dance/api/load-top-score/`)
   const data: any = await req.json()
+  const dict = await import(`../dictionaries/${context.locale}`);
 
-  const dict = await import(`../dictionaries/${locale}`);
-
-  return { props: { seed: fruits.seed, community: data, dict: JSON.parse(JSON.stringify(dict)) } }
+  return {
+    props: {
+      seed: fruits.seed,
+      community: data,
+      isMobile,
+      dict: JSON.parse(JSON.stringify(dict))
+    }
+  }
 }

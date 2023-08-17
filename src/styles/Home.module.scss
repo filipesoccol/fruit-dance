@@ -92,6 +92,10 @@
   flex-direction: column;
   justify-content: center;
 
+  & p {
+    text-align: center;
+  }
+
   & .avatar {
     background-color: $light1;
     border-radius: 100%;

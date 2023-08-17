@@ -39,8 +39,6 @@ export async function POST(
         })
         const endHarvest = fruits.endHarvest()
 
-        console.log('POINTS: ', endHarvest.points, body.points)
-
         if (body.points != endHarvest.points) throw new Error('Different points calculated.')
         if (body.seed != fruits.seed) throw new Error('Different seed from the server.')
 

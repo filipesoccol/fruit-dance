@@ -1,5 +1,0 @@
-//robots.txt
-
-# Block all crawlers for whole app
-User-agent: *
-Disallow: /
