@@ -102,6 +102,7 @@ export interface EndHarvestReturn {
     grid: number[],
     animations: AnimationStructure[],
     points: number
+    moves: number[]
 }
 
 export class FruitGrid {
@@ -113,6 +114,7 @@ export class FruitGrid {
     private gridSize: number = 6;
     public grid: Node[];
     public animations: AnimationStructure[] = [];
+    public moves: number[];
 
     public regrow: boolean = false;
     public damage: boolean = false;
@@ -138,6 +140,7 @@ export class FruitGrid {
                     Math.floor(this.rng() * 12)
                 )
             })
+        this.moves = []
         this.nextId = 36
     }
 
@@ -155,6 +158,7 @@ export class FruitGrid {
         this.nextId = 36
         this.lives = 6
         this.points = 0
+        this.moves = []
         return {
             grid: this.toArray(),
             lives: this.lives,
@@ -168,6 +172,7 @@ export class FruitGrid {
         this.damage = false;
         this.lives = 6;
         this.points = 0;
+        this.moves = []
         this.rng = seedrandom(this.seed);
         this.grid = grid.map((v, idx) => {
             return new Node(idx, v);
@@ -326,6 +331,7 @@ export class FruitGrid {
         }
         // Set damage to true in case it doesn't change
         this.damage = true;
+        this.moves.push(direction)
         for (let row = 0; row < this.gridSize; row++) {
             let s = this.copyLine(direction, row);
             s = this.consumeSlice(s);
@@ -364,7 +370,8 @@ export class FruitGrid {
         return {
             grid,
             animations,
-            points
+            points,
+            moves: this.moves
         }
     }
 

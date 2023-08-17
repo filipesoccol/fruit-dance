@@ -29,13 +29,20 @@ export async function POST(
         const app = initializeApp(firebaseConfig)
         const db = getFirestore(app)
 
-        const fruits = new FruitGrid()
         const body = await req.json()
-
-        if (!body.seed) throw new Error('No Seed defined.')
-        if (body.seed != fruits.seed) throw new Error('Different seed from the server.')
         if (!body.points) throw new Error('No points to be verified.')
-        if (body.grid.length < 36) throw new Error('Grid size incorrect.')
+        if (!body.moves) throw new Error('NO moves registered.')
+
+        const fruits = new FruitGrid()
+        body.moves.forEach((m: number) => {
+            fruits.endTurn(m)
+        })
+        const endHarvest = fruits.endHarvest()
+
+        console.log('POINTS: ', endHarvest.points, body.points)
+
+        if (body.points != endHarvest.points) throw new Error('Different points calculated.')
+        if (body.seed != fruits.seed) throw new Error('Different seed from the server.')
 
         const userRef = doc(db, 'users', userId.value);
         await updateDoc(userRef, {

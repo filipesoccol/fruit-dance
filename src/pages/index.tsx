@@ -25,15 +25,17 @@ interface TodayBest {
   grid: number[],
   points: number,
   seed: string,
+  moves: number[]
 }
 
 export default function Home({ seed, community, dict }: Props) {
 
-  const saveScore = (grid: number[], points: number): TodayBest => {
+  const saveScore = (grid: number[], points: number, moves: number[]): TodayBest => {
     const data: TodayBest = {
       seed,
       grid,
-      points
+      points,
+      moves
     }
     localStorage.setItem('today-best', JSON.stringify(data))
     return data
@@ -49,7 +51,8 @@ export default function Home({ seed, community, dict }: Props) {
       return {
         grid: new Array(36).fill(0),
         points: 0,
-        seed: seed
+        seed: seed,
+        moves: []
       }
     }
   }
@@ -96,7 +99,11 @@ export default function Home({ seed, community, dict }: Props) {
       setTotalPoints(finishedHarvest.points)
       setTimeout(() => setShowHarvestFinished(true), 50 * finishedHarvest.animations.length)
       if (finishedHarvest.points > todayBest.points) {
-        setTodaybest(saveScore(finishedHarvest.grid, finishedHarvest.points))
+        setTodaybest(saveScore(
+          finishedHarvest.grid,
+          finishedHarvest.points,
+          finishedHarvest.moves
+        ))
       }
     }
   }
