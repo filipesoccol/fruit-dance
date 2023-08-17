@@ -201,9 +201,6 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      <Head>
-        <html lang={locale} />
-      </Head>
       <h1>🥭.💃🏻</h1>
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
