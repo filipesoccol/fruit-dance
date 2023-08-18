@@ -66,7 +66,12 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
   const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
   const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
-  const [todayBest, setTodaybest] = useState<TodayBest>(loadScore());
+  const [todayBest, setTodaybest] = useState<TodayBest>({
+    grid: [],
+    points: 0,
+    seed: '',
+    moves: []
+  });
   const [totalPoints, setTotalPoints] = useState<number>(0);
   const [totalLives, setTotalLives] = useState<number>(6);
 
@@ -76,6 +81,7 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
   const points = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setTodaybest(loadScore())
     setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
     fetch(new URL(`${window.location.origin}/api/login`)).then((res) => {
@@ -220,7 +226,14 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
         ></HarvestFinishedModal> : null}
       </div>
       <div className={styles.hud}>
-        <div ref={points}><Points totalPoints={totalPoints} dict={dict} /></div>
+        <div ref={points}>
+          <Points
+            bestPoints={todayBest.points}
+            totalPoints={totalPoints}
+            communityPoints={community.points}
+            dict={dict}
+          />
+        </div>
         <Lifes totalLifes={totalLives} />
       </div>
       <hr />

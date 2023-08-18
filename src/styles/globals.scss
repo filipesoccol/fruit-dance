@@ -23,7 +23,6 @@ body {
 
 body {
   color: $light1;
-  min-height: 100dvh;
   overflow-y: hidden;
 }
 
@@ -33,7 +32,8 @@ a {
 }
 
 h1 {
-  margin-bottom: 1.5rem;
+  line-height: 50px;
+  margin-bottom: 10px;
 }
 
 h3 {
@@ -57,7 +57,7 @@ h2 {
 }
 
 hr {
-  border: 1px solid $light1;
+  border: 1px solid $light2;
   margin: 1rem;
   width: 100%;
 }

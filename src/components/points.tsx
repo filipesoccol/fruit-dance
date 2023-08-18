@@ -1,13 +1,16 @@
+'use client'
 
 import styles from '@/styles/Home.module.scss'
 import { RefObject, useEffect, useState } from 'react';
 
 interface Props {
+    bestPoints: number
     totalPoints: number
+    communityPoints: number
     dict: any
 }
 
-export default function Points({ totalPoints, dict }: Props) {
+export default function Points({ bestPoints, totalPoints, communityPoints, dict }: Props) {
 
     const [currentPoints, setCurrentPoints] = useState<number>(0);
 
@@ -24,6 +27,22 @@ export default function Points({ totalPoints, dict }: Props) {
     }, [totalPoints, currentPoints]);
 
     return (
-        <div className={styles.points}>{dict.points}: {currentPoints}</div>
+        <div className={styles.points}>
+            <div className={styles.community}>
+                community: {communityPoints}
+            </div>
+            <div
+                className={styles.best}
+                style={{ width: `${Math.min(100, Math.max(10, (bestPoints / communityPoints) * 100))}%` }}
+            >
+                {bestPoints}
+            </div>
+            <div
+                className={styles.current}
+                style={{ width: `${Math.min(100, Math.max(10, (currentPoints / Math.max(communityPoints, bestPoints) * 100)))}%` }}
+            >
+                {currentPoints}
+            </div>
+        </div >
     )
 }

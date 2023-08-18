@@ -83,8 +83,35 @@
 }
 
 .points {
-  font-size: 1.4em;
+  font-size: 1em;
+  line-height: 1.4em;
   font-weight: 800;
+  border-radius: 8px;
+
+  background: $dark1;
+  box-shadow: 0px 0px 4px $dark3;
+  display: grid;
+
+  & div {
+    grid-area: 1 / 1 / 1 / 1;
+    text-align: end;
+    padding: 0px 10px;
+    border-radius: 10px;
+  }
+
+  & .current {
+    background: $dark3;
+  }
+
+  & .best {
+    background: $dark2;
+    color: $dark3;
+  }
+
+  & .community {
+    background: $dark2;
+    color: $dark3;
+  }
 }
 
 .credits {
