@@ -207,7 +207,14 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      <h1>🥭.💃🏻</h1>
+      {/* <div ref={points}> */}
+      <Points
+        bestPoints={todayBest.points}
+        totalPoints={totalPoints}
+        communityPoints={community.points}
+        dict={dict}
+      />
+      {/* </div> */}
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
@@ -226,14 +233,6 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
         ></HarvestFinishedModal> : null}
       </div>
       <div className={styles.hud}>
-        <div ref={points}>
-          <Points
-            bestPoints={todayBest.points}
-            totalPoints={totalPoints}
-            communityPoints={community.points}
-            dict={dict}
-          />
-        </div>
         <Lifes totalLifes={totalLives} />
       </div>
       <hr />

@@ -6,7 +6,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 1rem auto;
+  margin: 0px auto;
   max-width: $max-width;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -63,7 +63,7 @@
 
 .hud {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   width: 100%;
   padding: 0rem 1rem;
 }
@@ -85,33 +85,33 @@
 
 .points {
   font-size: 1em;
-  line-height: 1.4em;
-  font-weight: 800;
   border-radius: 8px;
-
-  background: $dark1;
-  box-shadow: 0px 0px 4px $dark3;
+  width: 100%;
+  margin: 10px 0px;
+  padding: 0px 1rem;
   display: grid;
 
   & div {
     grid-area: 1 / 1 / 1 / 1;
     text-align: end;
-    padding: 0px 10px;
+    padding: 5px 10px;
     border-radius: 5px;
+
   }
 
   & .current {
-    background: $dark3;
+    background: $light3;
   }
 
   & .best {
-    background: $dark2;
-    color: $dark3;
+    background: $dark3;
+    color: $dark2;
   }
 
   & .community {
     background: $dark2;
     color: $dark3;
+    box-shadow: 0px 0px 4px $dark3;
   }
 }
 
@@ -119,6 +119,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin: 1rem auto;
 
   & p {
     text-align: center;
@@ -146,6 +147,25 @@
 }
 
 @media (prefers-color-scheme: light) {
+
+  .points {
+    & .current {
+      background: $light2;
+      color: $light1;
+    }
+
+    & .best {
+      background: $light1;
+      color: $light2;
+    }
+
+    & .community {
+      background: $dark3;
+      color: $light2;
+      box-shadow: 0px 0px 4px $light2;
+    }
+  }
+
   .board {
     background: radial-gradient(at top, $light1, $light2);
 

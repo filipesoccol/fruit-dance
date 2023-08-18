@@ -69,6 +69,8 @@ hr {
 }
 
 @media (prefers-color-scheme: light) {
+
+  html,
   body {
     color: $dark3;
     background: $light1;
