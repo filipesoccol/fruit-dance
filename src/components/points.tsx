@@ -33,13 +33,13 @@ export default function Points({ bestPoints, totalPoints, communityPoints, dict 
             </div>
             <div
                 className={styles.best}
-                style={{ width: `${Math.min(100, Math.max(10, (bestPoints / communityPoints) * 100))}%` }}
+                style={{ width: `${Math.min(100, Math.max(15, (bestPoints / communityPoints) * 100))}%` }}
             >
                 {bestPoints}
             </div>
             <div
                 className={styles.current}
-                style={{ width: `${Math.min(100, Math.max(10, (currentPoints / Math.max(communityPoints, bestPoints) * 100)))}%` }}
+                style={{ width: `${Math.min(100, Math.max(15, (currentPoints / Math.max(communityPoints, bestPoints) * 100)))}%` }}
             >
                 {currentPoints}
             </div>
