@@ -232,7 +232,6 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       <div className={styles.hud}>
         <Lifes totalLifes={totalLives} />
       </div>
-      <AdsBanner adkey="05f5908db8eac29c39f127230432bc74" height={250} width={300} />
       <div className={styles.instructions}>
 
         <h2>{dict.howtoplay.title}</h2>

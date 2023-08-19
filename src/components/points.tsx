@@ -29,7 +29,7 @@ export default function Points({ bestPoints, totalPoints, communityPoints, dict 
     return (
         <div className={styles.points}>
             <div className={styles.community}>
-                community: {communityPoints}
+                {dict.community}: {communityPoints}
             </div>
             <div
                 className={styles.best}

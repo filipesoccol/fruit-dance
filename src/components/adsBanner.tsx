@@ -25,7 +25,6 @@ export default function AdsBanner({ adkey, width, height }: Props): JSX.Element 
             script.type = 'text/javascript'
             script.src = `//www.profitablecreativeformat.com/${adkey}/invoke.js`
             conf.innerHTML = `atOptions = ${JSON.stringify(atOptions)}`
-
             banner.current.append(conf)
             banner.current.append(script)
         }
