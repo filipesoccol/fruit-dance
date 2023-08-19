@@ -132,12 +132,9 @@
   }
 }
 
-.adsbygoogle {
-  display: inline-block;
-  position: fixed;
-  bottom: 0px;
-  width: 353px;
-  height: 60px;
+.banner {
+  border: 2px solid $light2;
+  margin: 1rem;
 }
 
 @media (max-width: 762px) {

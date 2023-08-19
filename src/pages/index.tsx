@@ -11,12 +11,9 @@ import Lifes from '@/components/lifes';
 import AnimationsBoard from '@/components/animationsBoard';
 import EffectsBoard from '@/components/effectBoard';
 import HarvestFinishedModal from '@/components/harvestFinishedModal'
-import AdsComponent from '@/components/adsComponent';
 import Image from 'next/image';
 import Link from 'next/link';
-import { userAgent } from 'next/server';
-import { BaseContext } from 'next/dist/shared/lib/utils';
-import Head from 'next/head';
+import AdsBanner from '@/components/adsBanner';
 
 interface Props {
   seed: string
@@ -235,7 +232,7 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       <div className={styles.hud}>
         <Lifes totalLifes={totalLives} />
       </div>
-      <hr />
+      <AdsBanner adkey="05f5908db8eac29c39f127230432bc74" height={250} width={300} />
       <div className={styles.instructions}>
 
         <h2>{dict.howtoplay.title}</h2>

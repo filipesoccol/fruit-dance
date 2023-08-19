@@ -1,6 +1,7 @@
 import styles from '@/styles/Modal.module.scss'
 import Button from './button'
 import { useEffect, useState } from 'react'
+import AdsBanner from './adsBanner'
 
 interface Props {
     points: number
