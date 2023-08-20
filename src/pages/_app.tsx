@@ -30,12 +30,12 @@ export default function App({ Component, pageProps }: AppProps) {
         />
         <meta key='ogurl' property="og:url" content="https://fruit.dance" />
         <meta key='ogsitename' property="og:site_name" content="fruit.dance" />
-        <meta key='ogimage' property="og:image" content="/android-chrome-192x192" />
+        <meta key='ogimage' property="og:image" content="https://fruit.dance/android-chrome-192x192.png" />
         <meta key='ogtype' property="og:type" content="website" />
         <meta key='tsite' name="twitter:site" content="https://fruit.dance" />
         <meta key='ttitle' name="twitter:title" content="fruit.dance" />
         <meta key='tdescription' name="twitter:description" content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights." />
-        <meta key='tcard' name="twitter:card" content="/android-chrome-512x512.png" />
+        <meta key='tcard' name="twitter:card" content="https://fruit.dance/android-chrome-512x512.png" />
         <meta key='tcreator' name="twitter:creator" content="@filipesoccol" />
         <meta name="robots" content="/robots.txt" />
         <link rel="canonical" />

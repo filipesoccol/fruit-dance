@@ -3,7 +3,7 @@ import styles from '@/styles/Home.module.scss'
 import fruitStyles from '@/styles/Fruits.module.scss'
 
 import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName } from '@/classes/fruits'
-import { useEffect, useRef, useState, KeyboardEvent, Context } from 'react';
+import { useEffect, useRef, useState, KeyboardEvent } from 'react';
 import { useSwipeable } from 'react-swipeable';
 
 import Points from '@/components/points'
@@ -13,7 +13,6 @@ import EffectsBoard from '@/components/effectBoard';
 import HarvestFinishedModal from '@/components/harvestFinishedModal'
 import Image from 'next/image';
 import Link from 'next/link';
-import AdsBanner from '@/components/adsBanner';
 
 interface Props {
   seed: string
@@ -75,7 +74,6 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
   const [showHarvestFinished, setShowHarvestFinished] = useState<boolean>(false);
 
   const board = useRef<HTMLInputElement>(null);
-  const points = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setTodaybest(loadScore())
@@ -204,14 +202,12 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      {/* <div ref={points}> */}
       <Points
         bestPoints={todayBest.points}
         totalPoints={totalPoints}
         communityPoints={community.points}
         dict={dict}
       />
-      {/* </div> */}
       <div className={styles.holder} {...handlers}>
         <div className={styles.board}>
           {fruitsGrid && fruitsGrid.map((f) => {
