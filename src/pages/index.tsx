@@ -228,6 +228,8 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       <div className={styles.hud}>
         <Lifes totalLifes={totalLives} />
       </div>
+      <div id="ezoic-pub-ad-placeholder-103" />
+      <div id="ezoic-pub-ad-placeholder-104" />
       <div className={styles.instructions}>
 
         <h2>{dict.howtoplay.title}</h2>
