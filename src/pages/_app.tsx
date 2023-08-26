@@ -10,8 +10,8 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <main className={concert.className}>
       <Head>
-        <title>fruit.dance</title>
-        <meta key='ogtitle' property="og:title" content='fruit.dance' />
+        <title>Fruit Dance - Tasty Daily Puzzles </title>
+        <meta key='ogtitle' property="og:title" content='Fruit Dance - Tasty Daily Puzzles' />
         <meta name="description" content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -33,7 +33,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta key='ogimage' property="og:image" content="https://fruit.dance/android-chrome-192x192.png" />
         <meta key='ogtype' property="og:type" content="website" />
         <meta key='tsite' name="twitter:site" content="https://fruit.dance" />
-        <meta key='ttitle' name="twitter:title" content="fruit.dance" />
+        <meta key='ttitle' name="twitter:title" content="Fruit Dance - Tasty Daily Puzzles" />
         <meta key='tdescription' name="twitter:description" content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights." />
         <meta key='tcard' name="twitter:card" content="https://fruit.dance/android-chrome-512x512.png" />
         <meta key='tcreator' name="twitter:creator" content="@filipesoccol" />

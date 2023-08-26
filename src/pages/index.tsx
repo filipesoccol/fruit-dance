@@ -13,7 +13,7 @@ import EffectsBoard from '@/components/effectBoard';
 import HarvestFinishedModal from '@/components/harvestFinishedModal'
 import Image from 'next/image';
 import Link from 'next/link';
-import Head from 'next/head';
+import Script from 'next/script';
 
 interface Props {
   seed: string
@@ -206,10 +206,8 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
-      <Head>
-        {isMobile ? null : <script async src="/push-ad.js" />}
-        <script async src="/vignette-ad.js" />
-      </Head>
+      {isMobile ? null : <Script async src="/push-ad.js" />}
+      <Script async src="/vignette-ad.js" />
       <Points
         bestPoints={todayBest.points}
         totalPoints={totalPoints}

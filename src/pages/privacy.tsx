@@ -1,5 +1,6 @@
 
 import styles from '@/styles/Home.module.scss'
+import Head from 'next/head'
 
 interface Props {
     dict: any
@@ -10,6 +11,11 @@ export default function Home({ dict, locale }: Props) {
 
     return (
         <main className={styles.policy}>
+            <Head>
+                <title>Fruit Dance - Privacy Policy </title>
+                <meta key='ogtitle' property="og:title" content='Fruit Dance - Privacy Policy' />
+                <meta key='ttitle' name="twitter:title" content="Fruit Dance - Privacy Policy" />
+            </Head>
             <h1>{dict.title}</h1>
             <p>{dict.lastUpdate}</p>
             <hr />
