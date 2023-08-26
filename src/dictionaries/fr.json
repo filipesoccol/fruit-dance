@@ -1,28 +1,62 @@
 {
-  "community": "communauté",
-  "howtoplay": {
-    "title": "Comment Jouer :",
-    "part1": "Que vous glissiez sur votre téléphone portable ou marteliez sur votre clavier, il est temps de mélanger et d'associer ces fruits juteux. Pressez-les ensemble et observez la magie opérer alors qu'ils se transforment en tout nouveaux fruits ! Rappelez-vous, les fruits de la même couleur ou du même type peuvent être combinés.",
-    "part2": "Mais accrochez-vous car nous gardons le meilleur pour la fin. L'ultime fusion vous attend lorsque vous fusionnez avec succès deux mangues. Préparez-vous à une touche tropicale car l'une de ces mangues se transforme en noix de coco ! Parlez d'une surprise fruitée ! Et ce n'est pas tout - une fois que ces mangues se rejoignent, la grille reçoit un rafraîchissement. Les fruits verts et rouges rempliront les espaces vides, prêts pour vous de continuer à fusionner !",
-    "part3": "Voici l'évolution des fruits :",
-    "part4": "🍐🍈🍏🥝🥑 - 1 Point",
-    "part5": "🍒🍓🍎🍉 - 2 Points",
-    "part6": "🍍🍌🍋 - 4 Points",
-    "part7": "🍑🍊 - 8 Points",
-    "part8": "🥭 - 16 Points",
-    "part9": "🥥 - 100 Points",
-    "part10": "Mais rappelez-vous, à chaque fois que vous faites un mouvement qui ne résulte pas en une fusion, vous perdrez un précieux 🧡. Gardez un œil sur ces cœurs car une fois qu'ils auront tous disparu, le jeu prendra fin. Mais ne craignez rien, vos fruits restants sur la grille ne seront pas perdus ! Ils seront convertis en points précieux.",
-    "part11": "Vous vous sentez compétitif ? Montrez vos compétences en fusion de fruits sur les réseaux sociaux et défiez les autres joueurs à battre votre meilleur score."
+  "index": {
+    "community": "communauté",
+    "howtoplay": {
+      "title": "Comment Jouer :",
+      "part1": "Que vous fassiez glisser sur votre mobile ou appuyiez sur les touches de votre clavier, il est temps de mélanger et d'associer ces fruits juteux. Pressez-les ensemble et regardez la magie opérer alors qu'ils se transforment en tout nouveaux fruits ! Rappelez-vous, les fruits de même couleur ou type peuvent être combinés.",
+      "part2": "Mais accrochez-vous car nous gardons le meilleur pour la fin. La fusion ultime vous attend lorsque vous parvenez à fusionner deux mangues. Préparez-vous pour une touche tropicale alors que l'une de ces mangues se transforme en noix de coco ! Parlez d'une surprise fruitée ! Et ce n'est pas tout - une fois que ces mangues s'unissent, la grille obtient un relooking rafraîchissant. Les fruits verts et rouges rempliront les espaces vides, prêts pour vous à continuer de fusionner !",
+      "part3": "Voici l'évolution des fruits :",
+      "part4": "🍐🍈🍏🥝🥑 1 Point",
+      "part5": "🍒🍓🍎🍉 2 Points",
+      "part6": "🍍🍌🍋 4 Points",
+      "part7": "🍑🍊 8 Points",
+      "part8": "🥭 16 Points",
+      "part9": "🥥 100 Points",
+      "part10": "Mais souvenez-vous, à chaque fois que vous faites un mouvement qui ne résulte pas en une fusion, vous perdrez un précieux 🧡. Gardez un œil sur ces cœurs car une fois qu'ils auront tous disparu, le jeu prendra fin. Mais ne craignez rien, les fruits restants sur la grille ne seront pas gaspillés ! Ils seront convertis en points précieux.",
+      "part11": "Vous vous sentez compétitif ? Montrez vos compétences en fusion de fruits sur les réseaux sociaux et défiez d'autres joueurs pour battre votre meilleur score."
+    },
+    "credits": "Créé par",
+    "privacyLink": "Politique de Confidentialité",
+    "effects": {
+      "regrow": "RÉCOLTE"
+    },
+    "gameover": {
+      "title": "RÉCOLTE TERMINÉE !",
+      "best": "Meilleur score d'aujourd'hui",
+      "tryagain": "Réessayer",
+      "tweet": "Tweeter le meilleur score",
+      "postmessage": "J'ai marqué {points} points dans la récolte d'aujourd'hui sur fruit.dance !\n"
+    }
   },
-  "credits": "Créé par",
-  "effects": {
-    "regrow": "REPLANTER"
-  },
-  "gameover": {
-    "title": "RÉCOLTE TERMINÉE !",
-    "best": "Meilleur score aujourd'hui",
-    "tryagain": "Réessayer",
-    "tweet": "Tweeter le Meilleur Score",
-    "postmessage": "J'ai marqué {points} points dans la récolte d'aujourd'hui sur fruit.dance !\n"
+  "privacy": {
+    "title": "Politique de Confidentialité",
+    "lastUpdate": "Dernière Mise à Jour : 26/8/2023",
+    "intro": "Merci de visiter fruit.dance. Cette Politique de Confidentialité décrit comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre site web et tous les services associés (collectivement, les « Services »). En utilisant nos Services, vous acceptez les termes de cette Politique de Confidentialité.",
+    "header2": "Informations que Nous Collectons",
+    "list1": "Informations Personnelles : Nous ne collectons aucune information personnelle des utilisateurs qui visitent et utilisent notre site web.",
+    "list2": "Scores de Jeu : Lorsque vous jouez au jeu sur notre site web, nous pouvons collecter et stocker vos scores de jeu. Cependant, ces scores ne sont pas liés à des informations personnelles identifiables et sont utilisés uniquement pour afficher les meilleurs scores et suivre la progression dans le jeu.",
+    "list3": "Contenu Généré par l'Utilisateur : Si vous choisissez de publier vos scores de jeu sur les réseaux sociaux via notre site web, vous comprenez et reconnaissez que vous partagez volontairement ces informations sur des plateformes externes. Nous n'avons pas le contrôle sur les pratiques de confidentialité de ces plateformes, donc nous vous encourageons à consulter leurs politiques de confidentialité respectives.",
+    "list4": "Cookies et Publicités : Nous n'utilisons pas de cookies pour suivre vos activités sur notre site web. Cependant, les publicités de tiers affichées sur notre site web peuvent utiliser des cookies et des technologies similaires pour collecter des informations sur vos interactions avec les publicités et les sites web auxquels elles renvoient. Nous n'avons pas le contrôle sur ces cookies de tiers et leurs pratiques de confidentialité.",
+    "header3": "Comment Nous Utilisons Vos Informations",
+    "list1b": "Scores de Jeu : Nous utilisons les scores de jeu que vous générez pour afficher les meilleurs scores et suivre la progression dans le jeu.",
+    "list2b": "Publicités : Les publicités affichées sur notre site web contribuent au financement du développement continu de nos Services. Les annonceurs peuvent utiliser des cookies et des technologies similaires pour personnaliser le contenu et suivre les interactions des utilisateurs.",
+    "header4": "Divulgation de Vos Informations",
+    "list1c": "Annonceurs Tiers : Nous pouvons partager des informations agrégées et non personnellement identifiables avec des annonceurs tiers dans le but d'afficher des publicités ciblées. Cependant, nous ne partageons aucune information personnellement identifiable avec les annonceurs.",
+    "list2c": "Exigences Légales : Nous pouvons divulguer vos informations si la loi l'exige ou en réponse à des demandes valides d'autorités publiques (par exemple, un tribunal ou une agence gouvernementale).",
+    "header5": "Vos Choix",
+    "list1d": "Vous n'êtes pas obligé de publier vos scores de jeu sur les réseaux sociaux. Il s'agit d'une action volontaire, et vous pouvez choisir de partager ou non ces informations de manière externe.",
+    "list2d": "Vous pouvez ajuster les paramètres de votre navigateur pour bloquer les cookies ou recevoir des notifications lorsque les cookies sont utilisés. Cependant, cela peut affecter votre expérience sur les sites web qui dépendent des cookies.",
+    "header6": "Sécurité",
+    "list1e": "Nous prenons des mesures raisonnables pour protéger les informations collectées sur notre site web. Cependant, veuillez noter qu'aucune mesure de sécurité n'est infaillible, et nous ne pouvons garantir la sécurité de vos données.",
+    "header7": "Confidentialité des Enfants",
+    "list1f": "Nos Services ne sont pas destinés aux enfants de moins de 13 ans. Nous ne collectons pas consciemment d'informations personnelles auprès de personnes de moins de 13 ans. Si vous êtes parent ou tuteur et que vous pensez que votre enfant nous a fourni des informations personnelles, veuillez nous contacter pour que ces informations soient supprimées.",
+    "header8": "Engagement de l'Utilisateur",
+    "par1g": "L'utilisateur s'engage à faire un usage approprié du contenu et des informations fournis par fruit.dance sur le site web, notamment mais sans s'y limiter :",
+    "list1g": "Ne pas s'engager dans des activités illégales ou contraires à la bonne foi et à l'ordre public.",
+    "list2g": "Ne pas propager de la propagande ou du contenu raciste, xénophobe ou malveillant, aucun type de pornographie illégale, ne pas promouvoir le terrorisme ou violer les droits de l'homme.",
+    "list3g": "Ne pas causer de dommages aux systèmes physiques (matériel) et logiques (logiciel) de fruit.dance, de ses fournisseurs ou de tiers, ni introduire ni diffuser de virus informatiques ou de tout autre système matériel ou logiciel capable de causer les dommages mentionnés précédemment.",
+    "header9": "Modifications de cette Politique de Confidentialité",
+    "par1h": "Nous nous réservons le droit de mettre à jour cette Politique de Confidentialité à tout moment. Nous vous informerons de tout changement en publiant la nouvelle Politique de Confidentialité sur cette page. Nous vous encourageons à consulter périodiquement cette Politique de Confidentialité pour prendre connaissance des éventuelles modifications.",
+    "par2h": "En utilisant nos Services, vous acceptez les termes de cette Politique de Confidentialité."
   }
 }

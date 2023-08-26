@@ -43,9 +43,12 @@ export async function POST(
         if (body.seed != fruits.seed) throw new Error('Different seed from the server.')
 
         const userRef = doc(db, 'users', userId.value);
-        await updateDoc(userRef, {
-            points: arrayUnion(body)
-        })
+        try {
+            // If not able to update, will create a new user
+            await updateDoc(userRef, { points: arrayUnion(body) })
+        } catch {
+            await setDoc(userRef, { points: arrayUnion(body) }, { merge: true })
+        }
 
         const scoreRef = doc(db, 'seeds', fruits.seed.replaceAll('/', '-'));
         const currentScore = await getDoc(scoreRef)

@@ -27,8 +27,13 @@ body {
 }
 
 a {
-  color: inherit;
+  color: $light2;
   text-decoration: none;
+  transition: color 0.5s;
+
+  &:hover {
+    color: $light1;
+  }
 }
 
 h1 {

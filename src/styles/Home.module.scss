@@ -9,12 +9,22 @@
   margin: 0px auto;
   max-width: $max-width;
   -webkit-touch-callout: none;
-  // -webkit-user-select: none;
-  // -khtml-user-select: none;
-  // -moz-user-select: none;
-  // -ms-user-select: none;
-  // user-select: none;
   outline: 0;
+}
+
+.policy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0px auto;
+  max-width: $max-width;
+  -webkit-touch-callout: none;
+  outline: 0;
+
+  li {
+    list-style-type: circle;
+  }
 }
 
 .holder {
@@ -120,15 +130,23 @@
   flex-direction: column;
   justify-content: center;
   margin: 1rem auto;
+  text-align: center;
 
   & p {
     text-align: center;
   }
 
   & .avatar {
+    text-align: center;
     background-color: $light1;
     border-radius: 100%;
-    padding: 0px;
+    width: 80px;
+    height: 80px;
+
+    img {
+      width: 80px;
+      height: 80px;
+    }
   }
 }
 

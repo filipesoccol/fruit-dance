@@ -1,28 +1,62 @@
 {
-  "community": "comunidade",
-  "howtoplay": {
-    "title": "Como Jogar:",
-    "part1": "Seja deslizando no seu celular ou martelando as teclas no seu teclado, é hora de misturar e combinar essas suculentas frutas. Pressione-as juntas e observe a magia acontecer quando se transformam em frutas totalmente novas! Lembre-se, frutas da mesma cor ou tipo podem ser combinadas.",
-    "part2": "Mas segure-se firme, porque estamos guardando o melhor para o final. A fusão definitiva acontece quando você mescla com sucesso duas mangas. Prepare-se para uma reviravolta tropical, já que uma dessas mangas se transforma em um coco! Que surpresa frutada! E isso não é tudo - uma vez que essas mangas se unem, a grade ganha uma reforma refrescante. Frutas verdes e vermelhas vão preencher os espaços vazios, prontas para você continuar mesclando!",
-    "part3": "Segue a evolução das frutas:",
-    "part4": "🍐🍈🍏🥝🥑 1 Ponto",
-    "part5": "🍒🍓🍎🍉 2 Pontos",
-    "part6": "🍍🍌🍋 4 Pontos",
-    "part7": "🍑🍊 8 Pontos",
-    "part8": "🥭 16 Pontos",
-    "part9": "🥥 100 Pontos",
-    "part10": "Mas lembre-se, toda vez que você faz um movimento que não resulta em uma fusão, você perderá um precioso 🧡. Fique de olho nesses corações, porque uma vez que todos desaparecerem, o jogo acaba. Mas não tema, as frutas restantes na grade não serão desperdiçadas! Elas serão convertidas em pontos valiosos.",
-    "part11": "Se sentindo competitivo? Mostre suas habilidades de fusão de frutas nas redes sociais e desafie outros jogadores a superar sua pontuação máxima."
+  "index": {
+    "community": "comunidade",
+    "howtoplay": {
+      "title": "Como Jogar:",
+      "part1": "Seja deslizando no seu celular ou apertando teclas no seu teclado, é hora de misturar e combinar essas frutas suculentas. Pressione-as juntas e observe a mágica acontecer enquanto elas se transformam em frutas completamente novas! Lembre-se, frutas da mesma cor ou tipo podem ser combinadas.",
+      "part2": "Mas segure-se firme, porque estamos deixando o melhor para o final. A fusão definitiva acontece quando você combina com sucesso duas mangas. Prepare-se para uma reviravolta tropical, já que uma dessas mangas se transforma em um coco! Que surpresa frutífera! E não é só isso – quando essas mangas se unem, o tabuleiro ganha uma renovação refrescante. Frutas verdes e vermelhas preencherão os espaços vazios, prontas para você continuar mesclando!",
+      "part3": "Aqui segue a evolução das frutas:",
+      "part4": "🍐🍈🍏🥝🥑 1 Ponto",
+      "part5": "🍒🍓🍎🍉 2 Pontos",
+      "part6": "🍍🍌🍋 4 Pontos",
+      "part7": "🍑🍊 8 Pontos",
+      "part8": "🥭 16 Pontos",
+      "part9": "🥥 100 Pontos",
+      "part10": "Mas lembre-se, toda vez que você fizer um movimento que não resulta em uma fusão, você perderá um precioso 🧡. Fique de olho nesses corações, porque quando eles acabarem, o jogo chega ao fim. Mas não se preocupe, as frutas restantes no tabuleiro não serão desperdiçadas! Elas serão convertidas em pontos valiosos.",
+      "part11": "Sentindo-se competitivo? Mostre suas habilidades de mesclagem de frutas em redes sociais e desafie outros jogadores a superar sua pontuação alta."
+    },
+    "credits": "Criado por",
+    "privacyLink": "Política de Privacidade",
+    "effects": {
+      "regrow": "REPLANTAR"
+    },
+    "gameover": {
+      "title": "COLHEITA TERMINADA!",
+      "best": "Melhor pontuação de hoje",
+      "tryagain": "Tentar Novamente",
+      "tweet": "Tweetar Melhor Pontuação",
+      "postmessage": "Fiz {points} pontos na colheita de hoje em fruit.dance!\n"
+    }
   },
-  "credits": "Criado por",
-  "effects": {
-    "regrow": "REPLANTAR"
-  },
-  "gameover": {
-    "title": "COLHEITA TERMINADA!",
-    "best": "Melhor pontuação hoje",
-    "tryagain": "Tentar Novamente",
-    "tweet": "Twitar Melhor Pontuação",
-    "postmessage": "Marquei {points} pontos na colheita de hoje em fruit.dance!\n"
+  "privacy": {
+    "title": "Política de Privacidade",
+    "lastUpdate": "Última Atualização: 26/8/2023",
+    "intro": "Obrigado por visitar o fruit.dance. Esta Política de Privacidade descreve como coletamos, usamos, divulgamos e protegemos suas informações quando você usa nosso site e quaisquer serviços associados (coletivamente, os \"Serviços\"). Ao usar nossos Serviços, você concorda com os termos desta Política de Privacidade.",
+    "header2": "Informações que Coletamos",
+    "list1": "Informações Pessoais: Não coletamos nenhuma informação pessoal dos usuários que visitam e usam nosso site.",
+    "list2": "Pontuações do Jogo: Quando você joga o jogo em nosso site, podemos coletar e armazenar suas pontuações do jogo. No entanto, essas pontuações não estão vinculadas a nenhuma informação pessoal identificável e são usadas apenas para exibir as pontuações mais altas e rastrear o progresso dentro do jogo.",
+    "list3": "Conteúdo Gerado pelo Usuário: Se você optar por publicar suas pontuações do jogo em redes sociais por meio de nosso site, você entende e reconhece que está compartilhando voluntariamente essas informações em plataformas externas. Não controlamos as práticas de privacidade dessas plataformas, então incentivamos você a revisar suas respectivas políticas de privacidade.",
+    "list4": "Cookies e Anúncios: Não usamos cookies para rastrear suas atividades em nosso site. No entanto, os anúncios de terceiros exibidos em nosso site podem usar cookies e tecnologias semelhantes para coletar informações sobre suas interações com os anúncios e os sites aos quais eles se vinculam. Não temos controle sobre esses cookies de terceiros e suas práticas de privacidade.",
+    "header3": "Como Usamos Suas Informações",
+    "list1b": "Pontuações do Jogo: Usamos as pontuações do jogo que você gera para exibir as pontuações mais altas e rastrear o progresso dentro do jogo.",
+    "list2b": "Anúncios: Os anúncios exibidos em nosso site ajudam a financiar o desenvolvimento contínuo de nossos Serviços. Os anunciantes podem usar cookies e tecnologias semelhantes para personalizar o conteúdo e rastrear as interações do usuário.",
+    "header4": "Divulgação de Suas Informações",
+    "list1c": "Anunciantes de Terceiros: Podemos compartilhar informações agregadas e não pessoalmente identificáveis com anunciantes de terceiros com o objetivo de exibir anúncios direcionados. No entanto, não compartilhamos nenhuma informação pessoalmente identificável com anunciantes.",
+    "list2c": "Requisitos Legais: Podemos divulgar suas informações se exigido por lei ou em resposta a solicitações válidas de autoridades públicas (por exemplo, um tribunal ou agência governamental).",
+    "header5": "Suas Escolhas",
+    "list1d": "Você não é obrigado a publicar suas pontuações do jogo em redes sociais. Esta é uma ação voluntária, e você pode escolher se deseja ou não compartilhar essas informações externamente.",
+    "list2d": "Você pode ajustar as configurações do seu navegador para bloquear cookies ou receber notificações quando os cookies estiverem sendo usados. No entanto, isso pode afetar sua experiência em sites que dependem de cookies.",
+    "header6": "Segurança",
+    "list1e": "Tomamos medidas razoáveis para proteger as informações coletadas em nosso site. No entanto, esteja ciente de que nenhuma medida de segurança é infalível, e não podemos garantir a segurança de seus dados.",
+    "header7": "Privacidade das Crianças",
+    "list1f": "Nossos Serviços não são direcionados a crianças menores de 13 anos. Não coletamos conscientemente informações pessoais de indivíduos com menos de 13 anos. Se você é um pai ou responsável e acredita que seu filho nos forneceu informações pessoais, entre em contato conosco para que essas informações sejam removidas.",
+    "header8": "Compromisso do Usuário",
+    "par1g": "O usuário concorda em fazer uso adequado do conteúdo e das informações fornecidas pela fruit.dance no site, incluindo, mas não se limitando a:",
+    "list1g": "Não se envolver em atividades ilegais ou contrárias à boa fé e à ordem pública.",
+    "list2g": "Não disseminar propaganda ou conteúdo de natureza racista, xenófoba ou infeliz, nenhum tipo de pornografia ilegal, promover o terrorismo ou violar os direitos humanos.",
+    "list3g": "Não causar danos aos sistemas físicos (hardware) e lógicos (software) da fruit.dance, seus fornecedores ou terceiros, nem introduzir ou disseminar vírus de computador ou quaisquer outros sistemas de hardware ou software capazes de causar os danos mencionados anteriormente.",
+    "header9": "Alterações a esta Política de Privacidade",
+    "par1h": "Reservamo-nos o direito de atualizar esta Política de Privacidade a qualquer momento. Notificaremos você sobre quaisquer alterações ao publicar a nova Política de Privacidade nesta página. Recomendamos que você reveja esta Política de Privacidade periodicamente para verificar as mudanças.",
+    "par2h": "Ao usar nossos Serviços, você concorda com os termos desta Política de Privacidade."
   }
 }
