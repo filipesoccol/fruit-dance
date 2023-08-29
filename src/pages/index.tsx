@@ -14,6 +14,7 @@ import HarvestFinishedModal from '@/components/harvestFinishedModal'
 import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
+import Head from 'next/head';
 
 interface Props {
   seed: string
@@ -206,6 +207,19 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       onKeyDown={handleKeyPressed}
       onKeyUp={handleKeyReleased}
     >
+      <Head>
+        <title>{dict.SEO.title}</title>
+        <meta key='ogtitle' property="og:title" content={dict.SEO.title} />
+        <meta key="description" name="description" content={dict.SEO.description} />
+        <meta
+          property="og:description"
+          name="description"
+          content={dict.SEO.description}
+          key="ogdescription"
+        />
+        <meta key='ttitle' name="twitter:title" content={dict.SEO.title} />
+        <meta key='tdescription' name="twitter:description" content={dict.SEO.description} />
+      </Head>
       {isMobile ? null : <Script async src="/push-ad.js" />}
       <Script async src="/vignette-ad.js" />
       <Points
@@ -253,12 +267,12 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
         <p>{dict.howtoplay.part10}</p>
         <p>{dict.howtoplay.part11}</p>
       </div>
-      <Link href={`/${locale}/privacy`}>{dict.privacyLink}</Link>
+      <Link href={`/${locale}/privacy`} title={dict.privacyLink}>{dict.privacyLink}</Link>
       <hr />
       <div className={styles.credits}>
         <p>{dict.credits}</p>
         <Link className={styles.avatar} href="https://twitter.com/filipesoccol" target='_blank'>
-          <Image src="/creator.png" alt="Filipe Soccol" title="Filipe Soccol" width={80} height={80} />
+          <Image src="/creator.png" alt="Filipe Soccol" title="Filipe Soccol Profile" width={80} height={80} />
         </Link>
       </div>
     </main >
@@ -279,7 +293,7 @@ export async function getServerSideProps(context: any) {
       seed: fruits.seed,
       community: data,
       isMobile,
-      dict: JSON.parse(JSON.stringify(dict)).index,
+      dict: dict.index,
       locale: context.locale
     }
   }

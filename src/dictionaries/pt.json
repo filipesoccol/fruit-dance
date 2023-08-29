@@ -1,10 +1,14 @@
 {
   "index": {
+    "SEO": {
+      "title": "fruit.dance - Suculento jogo com desafios diários grátis",
+      "description": "Jogo de Fusão de Frutas para seu Navegador ou Celular! Combine Frutas Coloridas e Marque Pontos. É Grátis e Viciante - Aproveite o Quebra-Cabeça Diário."
+    },
     "community": "comunidade",
     "howtoplay": {
       "title": "Como Jogar:",
-      "part1": "Seja deslizando no seu celular ou apertando teclas no seu teclado, é hora de misturar e combinar essas frutas suculentas. Pressione-as juntas e observe a mágica acontecer enquanto elas se transformam em frutas completamente novas! Lembre-se, frutas da mesma cor ou tipo podem ser combinadas.",
-      "part2": "Mas segure-se firme, porque estamos deixando o melhor para o final. A fusão definitiva acontece quando você combina com sucesso duas mangas. Prepare-se para uma reviravolta tropical, já que uma dessas mangas se transforma em um coco! Que surpresa frutífera! E não é só isso – quando essas mangas se unem, o tabuleiro ganha uma renovação refrescante. Frutas verdes e vermelhas preencherão os espaços vazios, prontas para você continuar mesclando!",
+      "part1": "Deslize pelo seu dispositivo móvel ou use as setas no teclado e entre no jogo de fusão de frutas gratuito! É hora de misturar e combinar aquelas suculentas frutas e conquistar pontos valiosos. Pressione as frutas juntas e testemunhe a mágica acontecer enquanto elas se transformam em novas frutas incríveis! Lembre-se, você pode combinar frutas da mesma cor ou tipo para alcançar novos resultados.",
+      "part2": "A emoção não para por aí! Mantenha-se firme, pois estamos guardando o melhor para o final. A fusão definitiva está à sua espera quando você realizar a junção de duas mangas com sucesso. Prepare-se para um toque tropical especial, onde uma dessas mangas se metamorfoseia em um coco! É uma surpresa frutífera que vale a pena! E ainda tem mais - quando essas mangas se unirem, a grade do jogo terá uma transformação refrescante. As áreas vazias serão preenchidas com frutas verdes e vermelhas, prontas para você continuar mesclando e acumulando pontos!",
       "part3": "Aqui segue a evolução das frutas:",
       "part4": "🍐🍈🍏🥝🥑 1 Ponto",
       "part5": "🍒🍓🍎🍉 2 Pontos",
@@ -12,8 +16,8 @@
       "part7": "🍑🍊 8 Pontos",
       "part8": "🥭 16 Pontos",
       "part9": "🥥 100 Pontos",
-      "part10": "Mas lembre-se, toda vez que você fizer um movimento que não resulta em uma fusão, você perderá um precioso 🧡. Fique de olho nesses corações, porque quando eles acabarem, o jogo chega ao fim. Mas não se preocupe, as frutas restantes no tabuleiro não serão desperdiçadas! Elas serão convertidas em pontos valiosos.",
-      "part11": "Sentindo-se competitivo? Mostre suas habilidades de mesclagem de frutas em redes sociais e desafie outros jogadores a superar sua pontuação alta."
+      "part10": "Lembre-se de que, ao fazer movimentos que não resultam em fusões, você perderá um coração ❤️ precioso. Mantenha seus corações em mente, pois quando eles se esgotarem, o jogo chegará ao fim. Mas não se preocupe, as frutas restantes na grade não serão desperdiçadas! Elas serão convertidas em pontos valiosos, contribuindo para sua pontuação total.",
+      "part11": "Se está buscando um desafio, aproveite para mostrar suas habilidades de fusão de frutas nas redes sociais. Desafie outros jogadores a superar sua pontuação alta e divirta-se com este jogo viciante que oferece um quebra-cabeça novo todos os dias!"
     },
     "credits": "Criado por",
     "privacyLink": "Política de Privacidade",
@@ -29,6 +33,10 @@
     }
   },
   "privacy": {
+    "SEO": {
+      "title": "fruit.dance - Política de Privacidade",
+      "description": "Esta Política de Privacidade descreve como coletamos, usamos, divulgamos e protegemos suas informações quando você usa nosso site."
+    },
     "title": "Política de Privacidade",
     "lastUpdate": "Última Atualização: 26/8/2023",
     "intro": "Obrigado por visitar o fruit.dance. Esta Política de Privacidade descreve como coletamos, usamos, divulgamos e protegemos suas informações quando você usa nosso site e quaisquer serviços associados (coletivamente, os \"Serviços\"). Ao usar nossos Serviços, você concorda com os termos desta Política de Privacidade.",

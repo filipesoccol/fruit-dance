@@ -1,19 +1,23 @@
 {
   "index": {
+    "SEO": {
+      "title": "fruit.dance - Juego jugoso con desafíos diarios gratuitos",
+      "description": "¡Juego de Fusión de Frutas para tu Navegador o Móvil! Combina Frutas Coloridas y Gana Puntos. Es Gratis y Adictivo, Disfruta del Rompecabezas Diario."
+    },
     "community": "comunidad",
     "howtoplay": {
       "title": "Cómo Jugar:",
-      "part1": "Ya sea deslizando en tu móvil o aplastando flechas en tu teclado, es hora de mezclar y combinar esas jugosas frutas. Presiónalas juntas y observa cómo la magia ocurre al transformarse en frutas completamente nuevas. Recuerda, las frutas del mismo color o tipo se pueden combinar.",
-      "part2": "Pero agárrate fuerte porque estamos guardando lo mejor para el final. La fusión definitiva te espera cuando logras combinar dos mangos. ¡Prepárate para un giro tropical cuando uno de esos mangos se convierte en coco! ¡Vaya sorpresa frutal! Y eso no es todo: una vez que esos mangos se unen, el tablero obtiene una renovación refrescante. Las frutas verdes y rojas llenarán los espacios vacíos, ¡listas para que sigas fusionando!",
-      "part3": "A continuación, la evolución de las frutas:",
+      "part1": "¡Desliza en tu dispositivo móvil o usa las teclas de flecha en tu teclado para entrar en el juego gratuito de fusión de frutas! Es hora de mezclar y combinar esas jugosas frutas y ganar puntos valiosos. Presiona las frutas juntas y observa la magia mientras se transforman en increíbles frutas nuevas. Recuerda que puedes combinar frutas del mismo color o tipo para lograr nuevos resultados.",
+      "part2": "¡La emoción no termina ahí! Mantente firme, porque estamos guardando lo mejor para el final. La fusión definitiva te espera cuando fusiones con éxito dos mangos. ¡Prepárate para un giro tropical especial, donde uno de esos mangos se convierte en un coco! ¡Es una sorpresa frutal que vale la pena! Y hay más: cuando esos mangos se unen, la cuadrícula del juego experimenta una transformación refrescante. Las áreas vacías se llenarán de frutas verdes y rojas, listas para que sigas fusionando y acumulando puntos.",
+      "part3": "Aquí está la evolución de las frutas:",
       "part4": "🍐🍈🍏🥝🥑 1 Punto",
       "part5": "🍒🍓🍎🍉 2 Puntos",
       "part6": "🍍🍌🍋 4 Puntos",
       "part7": "🍑🍊 8 Puntos",
       "part8": "🥭 16 Puntos",
       "part9": "🥥 100 Puntos",
-      "part10": "Pero recuerda, cada vez que hagas un movimiento que no resulte en una fusión, perderás un preciado 🧡. Mantén un ojo en esos corazones, porque una vez que se acaben, el juego llega a su fin. ¡Pero no temas, las frutas restantes en el tablero no se desperdiciarán! Se convertirán en puntos valiosos.",
-      "part11": "¿Te sientes competitivo? Muestra tus habilidades de fusión de frutas en redes sociales y desafía a otros jugadores a superar tu mejor puntuación."
+      "part10": "Recuerda que si realizas movimientos que no resultan en fusiones, perderás un valioso corazón ❤️. Ten en cuenta tus corazones, ya que cuando se agoten, el juego llegará a su fin. Pero no te preocupes, ¡las frutas restantes en la cuadrícula no se desperdiciarán! Se convertirán en puntos valiosos, contribuyendo a tu puntuación total.",
+      "part11": "Si buscas un desafío, no dudes en mostrar tus habilidades de fusión de frutas en las redes sociales. Desafía a otros jugadores a superar tu puntuación alta y diviértete con este juego adictivo que ofrece un rompecabezas nuevo todos los días."
     },
     "credits": "Creado por",
     "privacyLink": "Política de Privacidad",
@@ -25,10 +29,14 @@
       "best": "Mejor puntuación de hoy",
       "tryagain": "Intentar de Nuevo",
       "tweet": "Twittear Mejor Puntuación",
-      "postmessage": "¡Obtuve {points} puntos en la cosecha de hoy en fruit.dance!\n"
+      "postmessage": "Hice {points} puntos en la cosecha de hoy en fruit.dance. ¡\n"
     }
   },
   "privacy": {
+    "SEO": {
+      "title": "fruit.dance - Política de Privacidad",
+      "description": "Esta Política de Privacidad describe cómo recopilamos, usamos, divulgamos y protegemos su información cuando utiliza nuestro sitio web."
+    },
     "title": "Política de Privacidad",
     "lastUpdate": "Última Actualización: 26/8/2023",
     "intro": "Gracias por visitar fruit.dance. Esta Política de Privacidad describe cómo recopilamos, usamos, divulgamos y protegemos tu información cuando utilizas nuestro sitio web y cualquier servicio asociado (en conjunto, los \"Servicios\"). Al utilizar nuestros Servicios, aceptas los términos de esta Política de Privacidad.",

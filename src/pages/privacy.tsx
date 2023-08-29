@@ -12,9 +12,17 @@ export default function Home({ dict, locale }: Props) {
     return (
         <main className={styles.policy}>
             <Head>
-                <title>Fruit Dance - Privacy Policy </title>
-                <meta key='ogtitle' property="og:title" content='Fruit Dance - Privacy Policy' />
-                <meta key='ttitle' name="twitter:title" content="Fruit Dance - Privacy Policy" />
+                <title>{dict.SEO.title}</title>
+                <meta key='ogtitle' property="og:title" content={dict.SEO.title} />
+                <meta key="description" name="description" content={dict.SEO.description} />
+                <meta
+                    property="og:description"
+                    name="description"
+                    content={dict.SEO.description}
+                    key="ogdescription"
+                />
+                <meta key='ttitle' name="twitter:title" content={dict.SEO.title} />
+                <meta key='tdescription' name="twitter:description" content={dict.SEO.description} />
             </Head>
             <h1>{dict.title}</h1>
             <p>{dict.lastUpdate}</p>
@@ -66,7 +74,7 @@ export async function getServerSideProps(context: any) {
 
     return {
         props: {
-            dict: JSON.parse(JSON.stringify(dict)).privacy,
+            dict: dict.privacy,
             locale: context.locale
         }
     }

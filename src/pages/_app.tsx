@@ -10,9 +10,9 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <main className={concert.className}>
       <Head>
-        <title>Fruit Dance - Tasty Daily Puzzles </title>
-        <meta key='ogtitle' property="og:title" content='Fruit Dance - Tasty Daily Puzzles' />
-        <meta name="description" content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights." />
+        <title>fruit.dance - Juicy Game with Free Daily Challenges</title>
+        <meta key='ogtitle' property="og:title" content='fruit.dance - Tasty Free Daily Puzzles ' />
+        <meta key="description" name="description" content="Fruit Fusion Game for your Browser or Mobile! Combine Colorful Fruits and Score Points. It's Free and Addictive - Enjoy the Daily Puzzle." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -25,7 +25,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta
           property="og:description"
           name="description"
-          content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights."
+          content="Fruit Fusion Game for your Browser or Mobile! Combine Colorful Fruits and Score Points. It's Free and Addictive - Enjoy the Daily Puzzle."
           key="ogdescription"
         />
         <meta key='ogurl' property="og:url" content="https://fruit.dance" />
@@ -34,7 +34,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta key='ogtype' property="og:type" content="website" />
         <meta key='tsite' name="twitter:site" content="https://fruit.dance" />
         <meta key='ttitle' name="twitter:title" content="Fruit Dance - Tasty Daily Puzzles" />
-        <meta key='tdescription' name="twitter:description" content="Swipe, smash, and merge your way to victory as you transform juicy fruits into brand new delights." />
+        <meta key='tdescription' name="twitter:description" content="Fruit Fusion Game for your Browser or Mobile! Combine Colorful Fruits and Score Points. It's Free and Addictive - Enjoy the Daily Puzzle." />
         <meta key='tcard' name="twitter:card" content="https://fruit.dance/android-chrome-512x512.png" />
         <meta key='tcreator' name="twitter:creator" content="@filipesoccol" />
         <meta name="robots" content="/robots.txt" />

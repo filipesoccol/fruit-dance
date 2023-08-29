@@ -1,19 +1,23 @@
 {
   "index": {
+    "SEO": {
+      "title": "fruit.dance - Juicy Game with Free Daily Challenges",
+      "description": "Fruit Fusion Game for your Browser or Mobile! Combine Colorful Fruits and Score Points. It's Free and Addictive - Enjoy the Daily Puzzle."
+    },
     "community": "community",
     "howtoplay": {
       "title": "How to Play:",
-      "part1": "Whether you're swiping on your mobile or arrow-smashing on your keyboard, it's time to mix and match those juicy fruits. Press them together and watch the magic happen as they transform into entirely new fruits! Remember, fruits of the same color or type can be combined.",
-      "part2": "But hold on tight because we're saving the best for last. The ultimate fusion awaits when you successfully merge two mangoes. Prepare for a tropical twist as one of those mangoes turns into a coconut! Talk about a fruity surprise! And that's not all – once those mangoes unite, the grid gets a refreshing makeover. Green and red fruits will fill up the empty spaces, ready for you to keep on merging!",
-      "part3": "Here follows the fruits evolution:",
-      "part4": "🍐🍈🍏🥝🥑 1 Points",
+      "part1": "Swipe on your mobile device or use the arrow keys on your keyboard to enter the free fruit fusion game! It's time to mix and match those juicy fruits and earn valuable points. Press the fruits together and witness the magic as they transform into amazing new fruits! Remember, you can match fruits of the same color or type to achieve new outcomes.",
+      "part2": "The excitement doesn't stop there! Hold on tight, as we're saving the best for last. The ultimate fusion awaits you when you successfully merge two mangoes. Get ready for a special tropical twist, where one of those mangoes morphs into a coconut! It's a fruity surprise worth it! And there's more - when those mangoes unite, the game grid undergoes a refreshing transformation. Empty areas will be filled with green and red fruits, ready for you to keep merging and accumulating points!",
+      "part3": "Here's the evolution of the fruits:",
+      "part4": "🍐🍈🍏🥝🥑 1 Point",
       "part5": "🍒🍓🍎🍉 2 Points",
       "part6": "🍍🍌🍋 4 Points",
       "part7": "🍑🍊 8 Points",
       "part8": "🥭 16 Points",
       "part9": "🥥 100 Points",
-      "part10": "But remember, every time you make a move that doesn't result in a merge, you'll lose a precious 🧡. Keep an eye on those hearts because once they're all gone, the game comes to an end. But fear not, your remaining fruits on the grid won't go to waste! They'll be converted into valuable points.",
-      "part11": "Feeling competitive? Show off your fruit-merging skills on social networks and challenge other players to beat your high score."
+      "part10": "Remember, making moves that don't result in fusions will cost you a precious ❤️ heart. Keep your hearts in mind, as when they run out, the game will come to an end. But don't worry, the remaining fruits on the grid won't go to waste! They'll be converted into valuable points, contributing to your total score.",
+      "part11": "If you're up for a challenge, go ahead and showcase your fruit fusion skills on social media. Challenge other players to beat your high score and have fun with this addictive game that offers a new puzzle every day!"
     },
     "credits": "Created by",
     "privacyLink": "Privacy Policy",
@@ -22,13 +26,17 @@
     },
     "gameover": {
       "title": "HARVEST FINISHED!",
-      "best": "Today best score",
+      "best": "Today's Best Score",
       "tryagain": "Try Again",
       "tweet": "Tweet Best Score",
-      "postmessage": "I scored {points} points in today's harvest at fruit.dance!\n"
+      "postmessage": "I scored {points} in today's harvest at fruit.dance!\n"
     }
   },
   "privacy": {
+    "SEO": {
+      "title": "fruit.dance - Privacy Policy",
+      "description": "This Privacy Policy describes how we collect, use, disclose, and protect your information when you use our website."
+    },
     "title": "Privacy Policy",
     "lastUpdate": "Last Updated: 8/26/2023",
     "intro": "Thank you for visiting fruit.dance. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you use our website and any associated services (collectively, the \"Services\"). By using our Services, you agree to the terms of this Privacy Policy.",
