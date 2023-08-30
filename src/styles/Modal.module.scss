@@ -58,40 +58,40 @@
         gap: 10px;
         margin-top: 20px;
     }
+}
 
-    .buttonBase {
-        background: $dark1;
-        position: relative;
-        border: 2px solid $dark1;
+.buttonBase {
+    background: $dark1;
+    position: relative;
+    border: 2px solid $dark1;
+    border-radius: 10px;
+    translate: translate(0px, 20px);
+
+    &:hover button {
+        transform: translate(0px, -10px);
+    }
+
+    button {
+        cursor: pointer;
+        background-color: $light1;
         border-radius: 10px;
-        translate: translate(0px, 20px);
+        padding: 1rem;
+        color: $dark2;
+        border: 2px solid $dark2;
+        transform: translate(0px, -8px);
+        transition: all 0.1s;
+        width: 100%;
+        font-size: 1rem;
+        font-family: $font-family;
+    }
 
-        &:hover button {
-            transform: translate(0px, -10px);
-        }
+    button:active {
+        transform: translate(0px, 0px);
+    }
 
-        button {
-            cursor: pointer;
-            background-color: $light1;
-            border-radius: 10px;
-            padding: 1rem;
-            color: $dark2;
-            border: 2px solid $dark2;
-            transform: translate(0px, -8px);
-            transition: all 0.1s;
-            width: 100%;
-            font-size: 1rem;
-            font-family: $font-family;
-        }
-
-        button:active {
-            transform: translate(0px, 0px);
-        }
-
-        button:disabled {
-            transform: translate(0px, 5px);
-            background-color: $dark3;
-        }
+    button:disabled {
+        transform: translate(0px, 5px);
+        background-color: $dark3;
     }
 }
 
