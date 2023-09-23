@@ -220,8 +220,8 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
         <meta key='ttitle' name="twitter:title" content={dict.SEO.title} />
         <meta key='tdescription' name="twitter:description" content={dict.SEO.description} />
       </Head>
-      {isMobile ? null : <Script async src="/push-ad.js" />}
-      <Script async src="/vignette-ad.js" />
+      {/* {isMobile ? null : <Script async src="/push-ad.js" />}
+      <Script async src="/vignette-ad.js" /> */}
       <Points
         bestPoints={todayBest.points}
         totalPoints={totalPoints}
