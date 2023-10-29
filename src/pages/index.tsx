@@ -64,6 +64,8 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
   const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
   const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
+  const [isMuted, setMute] = useState<boolean | undefined>()
+
   const [todayBest, setTodaybest] = useState<TodayBest>({
     grid: [],
     points: 0,
@@ -78,6 +80,8 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
   const board = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+
+    setMute(Boolean(localStorage.getItem('sound-muted')))
     setTodaybest(loadScore())
     setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
@@ -200,6 +204,11 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
     }
   };
 
+  const toggleMute = (event: any) => {
+    localStorage.setItem('sound-muted', (!isMuted).toString())
+    setMute(!isMuted)
+  }
+
   return (
     <main className={styles.main}
       ref={board}
@@ -236,7 +245,7 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
             </div>
           })}
         </div>
-        <AnimationsBoard lastAnimation={fruitsAnimation} />
+        <AnimationsBoard lastAnimation={fruitsAnimation} isMuted={isMuted} />
         <EffectsBoard lastAnimation={fruitsAnimation} dict={dict}></EffectsBoard>
         {showHarvestFinished ? <HarvestFinishedModal
           points={todayBest.points}
@@ -247,6 +256,7 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       </div>
       <div className={styles.hud}>
         <Lifes totalLifes={totalLives} />
+        <button onClick={toggleMute}>{isMuted ? '🔇' : '🔈'}</button>
       </div>
       <div className={styles.instructions}>
 

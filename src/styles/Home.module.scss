@@ -73,9 +73,23 @@
 
 .hud {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 2rem;
+  gap: 1rem;
   width: 100%;
-  padding: 0rem 1rem;
+  padding: 0rem 1rem 1rem;
+
+  button {
+    margin-top: -5px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    outline: none;
+    font-family: system-ui;
+    text-align: end;
+    transform-origin: 50%;
+  }
 }
 
 .lifes {

@@ -7,9 +7,10 @@ import Circle from '@/assets/circle.svg'
 
 interface Props {
     lastAnimation: AnimationStructure[]
+    isMuted: boolean | undefined
 }
 
-export default function AnimationsBoard({ lastAnimation }: Props) {
+export default function AnimationsBoard({ lastAnimation, isMuted }: Props) {
 
     const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
@@ -30,6 +31,7 @@ export default function AnimationsBoard({ lastAnimation }: Props) {
                 const removed = fruitsAnimation.pop()
                 const updatedData = fruitsAnimation.slice(0, -1); // Remove the last entry
                 setFruitsAnimation(updatedData);
+                if (isMuted) return
                 switch (removed?.name) {
                     case 'blink':
                         pop.rate(0.2 + Math.random() * 0.2)
