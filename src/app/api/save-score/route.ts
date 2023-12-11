@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getFirestore, doc, updateDoc, arrayUnion, setDoc, getDoc } from "firebase/firestore"
+import { getFirestore, doc, updateDoc, arrayUnion, setDoc, getDoc } from "firebase/firestore/lite"
 import { FruitGrid } from '@/classes/fruits';
 // Your web app's Firebase configuration
 const firebaseConfig = {

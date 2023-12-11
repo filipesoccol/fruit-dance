@@ -16,6 +16,21 @@ import Link from 'next/link';
 import Script from 'next/script';
 import Head from 'next/head';
 
+// Google Cloud Services
+import { initializeApp } from "firebase/app";
+import { getFirestore, doc, setDoc } from "firebase/firestore/lite"
+
+// Google Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyBiGyEG48TuDcSNS5Dxq7P0_LE_BYyrlGY",
+  authDomain: "test-project-eff92.firebaseapp.com",
+  databaseURL: "https://test-project-eff92.firebaseio.com",
+  projectId: "test-project-eff92",
+  storageBucket: "test-project-eff92.appspot.com",
+  messagingSenderId: "1047628407074",
+  appId: "1:1047628407074:web:00de96979986d78e3c457b"
+};
+
 interface Props {
   seed: string
   community: { points: number }
@@ -87,7 +102,9 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
     if (board.current) board.current.focus();
     fetch(new URL(`${window.location.origin}/api/login`)).then((res) => {
       return res.text()
-    }).then(console.log)
+    }).then(() => {
+
+    })
     // fruits.reset([
     //   0, 5, 0, 5, 0, 5,
     //   1, 1, 1, 1, 1, 1,
@@ -131,6 +148,15 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
     if (board.current) board.current.focus();
   }
 
+
+  const updateMyTodayBest = () => {
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig)
+    const db = getFirestore(app)
+    // const userRef = doc(db, 'users', /, 'points', 'other3');
+
+  }
+
   const submitTodayBest = () => {
     const gridChars = todayBest.grid.map(e => {
       if (e < 16) return GetFruitByIndex(e)
@@ -151,14 +177,14 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       }
     } catch { }
 
-    fetch(new URL(`${window.location.origin}/api/save-score`), {
-      method: 'POST',
-      body: JSON.stringify(todayBest)
-    }).then((res) => {
-      return res.text()
-    }).then((res) => {
-      console.log(res)
-    })
+    // fetch(new URL(`${window.location.origin}/api/save-score`), {
+    //   method: 'POST',
+    //   body: JSON.stringify(todayBest)
+    // }).then((res) => {
+    //   return res.text()
+    // }).then((res) => {
+    //   console.log(res)
+    // })
   }
 
   const handlers = useSwipeable({

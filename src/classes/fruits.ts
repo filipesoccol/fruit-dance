@@ -1,4 +1,4 @@
-import seedrandom from 'seedrandom'
+const seedrandom = require('seedrandom');
 
 export enum Fruits {
     pear = '🍐',        // 0
