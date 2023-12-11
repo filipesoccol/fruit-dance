@@ -182,7 +182,7 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
         const shareData = {
           title: "Fruit Dance",
           text: message,
-          url: "https://fruit.dance",
+          url: "",
         };
         await navigator.share(shareData);
       } else {
