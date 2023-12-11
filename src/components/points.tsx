@@ -28,8 +28,7 @@ export default function Points({ bestPoints, totalPoints, communityPoints, dict 
         if (!points.current) return
         const prev = Number(points.current.textContent)
         window.requestAnimationFrame(step.bind(undefined, prev));
-        console.log('TOTAL:', totalPoints)
-    }, [totalPoints]);
+    }, [totalPoints, communityPoints]);
 
     function step(prev: number, timestamp: any) {
         if (!points.current) return

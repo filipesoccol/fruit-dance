@@ -5,6 +5,7 @@ import fruitStyles from '@/styles/Fruits.module.scss'
 import { AnimationStructure, FruitGrid, GetFruitByIndex, GetFruitName } from '@/classes/fruits'
 import { useEffect, useRef, useState, KeyboardEvent } from 'react';
 import { useSwipeable } from 'react-swipeable';
+import { v4 as uuidv4 } from 'uuid';
 
 import Points from '@/components/points'
 import Lifes from '@/components/lifes';
@@ -18,7 +19,7 @@ import Head from 'next/head';
 
 // Google Cloud Services
 import { initializeApp } from "firebase/app";
-import { getFirestore, doc, setDoc } from "firebase/firestore/lite"
+import { getFirestore, doc, setDoc, onSnapshot, DocumentSnapshot } from "firebase/firestore"
 
 // Google Firebase Config
 const firebaseConfig = {
@@ -33,7 +34,6 @@ const firebaseConfig = {
 
 interface Props {
   seed: string
-  community: { points: number }
   isMobile: boolean
   dict: any
   locale: string
@@ -46,7 +46,28 @@ interface TodayBest {
   moves: number[]
 }
 
-export default function Home({ seed, community, isMobile, dict, locale }: Props) {
+export default function Home({ seed, isMobile, dict, locale }: Props) {
+
+  const [fruits] = useState<FruitGrid>(new FruitGrid(seed))
+  const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
+  const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
+
+  const [isMuted, setMute] = useState<boolean | undefined>()
+  const [uuid, setUUID] = useState<string>('')
+  const [todayBest, setTodaybest] = useState<TodayBest>({
+    grid: [],
+    points: 0,
+    seed: '',
+    moves: []
+  });
+
+  const [communityPoints, setCommunityPoints] = useState<number>(0)
+  const [totalPoints, setTotalPoints] = useState<number>(0);
+  const [totalLives, setTotalLives] = useState<number>(6);
+
+  const [showHarvestFinished, setShowHarvestFinished] = useState<boolean>(false);
+
+  const board = useRef<HTMLInputElement>(null);
 
   const saveScore = (grid: number[], points: number, moves: number[]): TodayBest => {
     const data: TodayBest = {
@@ -56,6 +77,11 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       moves
     }
     localStorage.setItem('today-best', JSON.stringify(data))
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig)
+    const db = getFirestore(app)
+    const userRef = doc(db, 'users', uuid, 'points', seed);
+    setDoc(userRef, { points, moves }, { merge: true })
     return data
   }
 
@@ -75,44 +101,37 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
     }
   }
 
-  const [fruits] = useState<FruitGrid>(new FruitGrid(seed))
-  const [fruitsGrid, setFruitsGrid] = useState<number[][]>()
-  const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
-
-  const [isMuted, setMute] = useState<boolean | undefined>()
-
-  const [todayBest, setTodaybest] = useState<TodayBest>({
-    grid: [],
-    points: 0,
-    seed: '',
-    moves: []
-  });
-  const [totalPoints, setTotalPoints] = useState<number>(0);
-  const [totalLives, setTotalLives] = useState<number>(6);
-
-  const [showHarvestFinished, setShowHarvestFinished] = useState<boolean>(false);
-
-  const board = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
 
     setMute(Boolean(localStorage.getItem('sound-muted')))
     setTodaybest(loadScore())
     setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
-    fetch(new URL(`${window.location.origin}/api/login`)).then((res) => {
-      return res.text()
-    }).then(() => {
+    let u = localStorage.getItem('uuid')
+    if (!u) {
+      u = uuidv4()
+      setUUID(u)
+      localStorage.setItem('uuid', u)
+    } else {
+      setUUID(u)
+    }
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig)
+    const db = getFirestore(app)
+    const seedRef = doc(db, 'seeds', seed)
+    // @ts-ignore
+    onSnapshot(seedRef, (docSnapshot: DocumentSnapshot<{ points: number }>) => {
+      console.log('ENTROU')
+      if (docSnapshot.exists()) {
+        console.log('PASSOU', docSnapshot.data())
+        setCommunityPoints(docSnapshot.data().points)
+      } else {
+        setCommunityPoints(0)
+      }
+    });
 
-    })
-    // fruits.reset([
-    //   0, 5, 0, 5, 0, 5,
-    //   1, 1, 1, 1, 1, 1,
-    //   0, 0, 5, 1, 5, 1,
-    //   0, 1, 5, 0, 5, 0,
-    //   0, 0, 0, 0, 0, 0,
-    //   0, 0, 0, 0, 0, 0,
-    // ])
+    const userRef = doc(db, 'users', u);
+    setDoc(userRef, { lastLogin: Date.now(), }, { merge: true })
   }, []);
 
   const executeTurn = (direction: number) => {
@@ -146,15 +165,6 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
     setShowHarvestFinished(false)
     setTotalPoints(0)
     if (board.current) board.current.focus();
-  }
-
-
-  const updateMyTodayBest = () => {
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig)
-    const db = getFirestore(app)
-    // const userRef = doc(db, 'users', /, 'points', 'other3');
-
   }
 
   const submitTodayBest = () => {
@@ -260,7 +270,7 @@ export default function Home({ seed, community, isMobile, dict, locale }: Props)
       <Points
         bestPoints={todayBest.points}
         totalPoints={totalPoints}
-        communityPoints={community.points}
+        communityPoints={communityPoints}
         dict={dict}
       />
       <div className={styles.holder} {...handlers}>
@@ -320,14 +330,11 @@ export async function getServerSideProps(context: any) {
   const fruits = new FruitGrid()
   const userAgent = context.req.headers['user-agent'];
   const isMobile = Boolean(userAgent.match(/iPhone|iPad|iPod|Android/i))
-  const req = await fetch(`https://fruit.dance/api/load-top-score`)
-  const data: any = await req.json()
   const dict = await import(`../dictionaries/${context.locale}`);
 
   return {
     props: {
       seed: fruits.seed,
-      community: data,
       isMobile,
       dict: dict.index,
       locale: context.locale

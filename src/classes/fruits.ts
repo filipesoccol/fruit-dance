@@ -128,7 +128,7 @@ export class FruitGrid {
             this.seed = seed
             this.rng = seedrandom(seed)
         } else {
-            const truncatedDate = currentDate.toLocaleDateString();
+            const truncatedDate = `${currentDate.getMonth() + 1}-${currentDate.getDate()}-${currentDate.getFullYear()}`;
             this.seed = truncatedDate
             this.rng = seedrandom(this.seed);
         }
