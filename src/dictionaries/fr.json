@@ -28,7 +28,7 @@
       "title": "RÉCOLTE TERMINÉE !",
       "best": "Meilleur score d'aujourd'hui",
       "tryagain": "Réessayer",
-      "tweet": "Tweeter le meilleur score",
+      "tweet": "Partager",
       "postmessage": "J'ai marqué {points} points dans la récolte d'aujourd'hui sur fruit.dance !\n"
     }
   },

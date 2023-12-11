@@ -28,7 +28,7 @@
       "title": "HARVEST FINISHED!",
       "best": "Today's Best Score",
       "tryagain": "Try Again",
-      "tweet": "Tweet Best Score",
+      "tweet": "Share",
       "postmessage": "I scored {points} in today's harvest at fruit.dance!\n"
     }
   },

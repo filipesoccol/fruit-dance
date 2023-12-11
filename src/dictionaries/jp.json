@@ -28,7 +28,7 @@
       "title": "収穫終了！",
       "best": "今日のベストスコア",
       "tryagain": "もう一度試す",
-      "tweet": "ベストスコアをツイート",
+      "tweet": "共有する",
       "postmessage": "今日の収穫で {points} ポイントを獲得しました、fruit.dance で！\n"
     }
   },

@@ -121,9 +121,7 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
     const seedRef = doc(db, 'seeds', seed)
     // @ts-ignore
     onSnapshot(seedRef, (docSnapshot: DocumentSnapshot<{ points: number }>) => {
-      console.log('ENTROU')
       if (docSnapshot.exists()) {
-        console.log('PASSOU', docSnapshot.data())
         setCommunityPoints(docSnapshot.data().points)
       } else {
         setCommunityPoints(0)
@@ -167,7 +165,7 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
     if (board.current) board.current.focus();
   }
 
-  const submitTodayBest = () => {
+  const submitTodayBest = async () => {
     const gridChars = todayBest.grid.map(e => {
       if (e < 16) return GetFruitByIndex(e)
       return "◾️"
@@ -180,21 +178,20 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
     try {
       if (isMobile) {
         // iOS & Android Deeplink
-        window.open(`twitter://post?message=${encodeURIComponent(message)}`)
+        // window.open(`twitter://post?message=${encodeURIComponent(message)}`)
+        const shareData = {
+          title: "Fruit Dance",
+          text: message,
+          url: "https://fruit.dance",
+        };
+        await navigator.share(shareData);
       } else {
         // Windows/Linux/MacOS
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
       }
-    } catch { }
-
-    // fetch(new URL(`${window.location.origin}/api/save-score`), {
-    //   method: 'POST',
-    //   body: JSON.stringify(todayBest)
-    // }).then((res) => {
-    //   return res.text()
-    // }).then((res) => {
-    //   console.log(res)
-    // })
+    } catch (err: any) {
+      // alert(err.message)
+    }
   }
 
   const handlers = useSwipeable({

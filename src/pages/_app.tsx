@@ -4,7 +4,10 @@ import localFont from 'next/font/local'
 import type { AppProps } from 'next/app'
 import Head from 'next/head'
 
-const concert = localFont({ src: '../fonts/ConcertOne-Regular.ttf' })
+const concert = localFont({
+  src: '../fonts/ConcertOne-Regular.ttf',
+  weight: '400 700',
+})
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
