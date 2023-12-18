@@ -39,6 +39,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta key='ttitle' name="twitter:title" content="Fruit Dance - Tasty Daily Puzzles" />
         <meta key='tdescription' name="twitter:description" content="Fruit Fusion Game for your Browser or Mobile! Combine Colorful Fruits and Score Points. It's Free and Addictive - Enjoy the Daily Puzzle." />
         <meta key='tcard' name="twitter:card" content="https://fruit.dance/android-chrome-512x512.png" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-960128835"></script>
+        <script async src="/gtag.js"></script>
         <meta key='tcreator' name="twitter:creator" content="@filipesoccol" />
         <meta name="robots" content="/robots.txt" />
         <link rel="canonical" />

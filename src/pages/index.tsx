@@ -166,6 +166,8 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
   }
 
   const submitTodayBest = async () => {
+    // @ts-ignore
+    gtag('event', 'conversion', { 'send_to': 'AW-960128835/QJOUCMPX3IAZEMPO6ckD' });
     const gridChars = todayBest.grid.map(e => {
       if (e < 16) return GetFruitByIndex(e)
       return "◾️"

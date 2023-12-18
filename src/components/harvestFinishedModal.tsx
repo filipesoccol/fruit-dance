@@ -16,6 +16,8 @@ export default function HarvestFinishedModal({ points, reset, submit, dict }: Pr
 
     useEffect(() => {
         setTimeout(() => setVisible(true), 50)
+        // @ts-ignore
+        gtag('event', 'conversion', { 'send_to': 'AW-960128835/aq_UCLa8pv8YEMPO6ckD' });
     }, [])
 
     return (
