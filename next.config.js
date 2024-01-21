@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const path = require('path')
-const { serviceWorker } = require("next-service-worker");
-const withServiceWorker = serviceWorker();
+const withSerwist = require("@serwist/next").default({
+  swSrc: "src/app/sw.ts",
+  swDest: "public/sw.js",
+});
 
 const nextConfig = {
   reactStrictMode: false,
@@ -14,4 +16,4 @@ const nextConfig = {
   },
 }
 
-module.exports = withServiceWorker(nextConfig);
+module.exports = withSerwist(nextConfig);

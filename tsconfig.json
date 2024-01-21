@@ -1,10 +1,14 @@
 {
   "compilerOptions": {
+    "types": [
+      "@serwist/next/typings"
+    ],
     "target": "es5",
     "lib": [
       "dom",
       "dom.iterable",
-      "esnext"
+      "esnext",
+      "webworker"
     ],
     "allowJs": true,
     "skipLibCheck": true,
