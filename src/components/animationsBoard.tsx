@@ -14,18 +14,21 @@ export default function AnimationsBoard({ lastAnimation, isMuted }: Props) {
 
     const [fruitsAnimation, setFruitsAnimation] = useState<AnimationStructure[]>([])
 
-    var pop = new Howl({
-        src: ['/pop.wav']
-    });
-    var whoosh = new Howl({
-        src: ['/whoosh.wav']
-    });
+    var pop: Howl, whoosh: Howl;
 
     useEffect(() => {
         setFruitsAnimation(lastAnimation)
     }, [lastAnimation])
 
     useEffect(() => {
+        if (!pop && !whoosh) {
+            pop = new Howl({
+                src: ['/pop.wav']
+            });
+            whoosh = new Howl({
+                src: ['/whoosh.wav']
+            });
+        }
         let timer = setTimeout(() => {
             if (fruitsAnimation.length > 0) {
                 const removed = fruitsAnimation.pop()

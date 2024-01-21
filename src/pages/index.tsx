@@ -102,8 +102,7 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
   }
 
   useEffect(() => {
-
-    setMute(Boolean(localStorage.getItem('sound-muted')))
+    setMute(localStorage.getItem('sound-muted') === "true")
     setTodaybest(loadScore())
     setFruitsGrid(fruits.toArray())
     if (board.current) board.current.focus();
@@ -180,9 +179,8 @@ export default function Home({ seed, isMobile, dict, locale }: Props) {
     try {
       if (isMobile) {
         // iOS & Android Deeplink
-        // window.open(`twitter://post?message=${encodeURIComponent(message)}`)
         const shareData = {
-          title: "Fruit Dance",
+          title: "Fruit.Dance",
           text: message,
           url: "",
         };
