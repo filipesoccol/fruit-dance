@@ -7,7 +7,7 @@ const nextConfig = {
     includePaths: [path.join(__dirname, 'styles')],
   },
   i18n: {
-    locales: ['en', 'pt', 'jp', 'fr', 'es'],
+    locales: ['en', 'pt', 'jp', 'fr', 'es', 'hi'],
     defaultLocale: 'en'
   }
 }
