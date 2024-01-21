@@ -38,3 +38,7 @@ next-env.d.ts
 
 firestore-debug.log
 .firebase-privatekey.json
+
+# PWA files
+public/service-worker.js
+public/workbox-*.js
