@@ -10,6 +10,7 @@
     "test": "ts-mocha -p tsconfig.json -r ts-node/register tests/*.test.ts"
   },
   "dependencies": {
+    "@pixi/react": "^7.1.2",
     "@serwist/next": "^8.4.3",
     "@serwist/precaching": "^8.4.3",
     "@serwist/sw": "^8.4.3",
@@ -20,8 +21,10 @@
     "eslint": "8.46.0",
     "eslint-config-next": "13.4.12",
     "firebase": "^10.1.0",
+    "gsap": "^3.12.7",
     "howler": "^2.2.3",
     "next": "^14.1.0",
+    "pixi.js": "^7.4.2",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-swipeable": "^7.0.1",
